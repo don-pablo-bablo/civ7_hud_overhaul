@@ -83,7 +83,7 @@ The leader ribbon moves into the top right corner, as in Civ VI, smaller and
 with no gaps between leaders. Your own leader stays in the corner, and each
 leader you meet lines up to the left. Each leader's yields sit straight
 under the portrait, with their civ's symbol below. The symbol always shows.
-You choose when the yields show.
+You choose when the yields show, and how many leaders show at once.
 
 It adds rows for combat strength, religion with its share of the world, and
 in the Modern Age ideology. War support is a larger badge on the portrait's
@@ -325,6 +325,9 @@ you press Confirm, and other changes show at once.
     - **Leader ribbon yields**: when each leader's yields show. On hover, as
       in the base game; yours always and the others on hover, as in
       Civilization VI; or always for everyone.
+    - **Leaders on the ribbon**: the most leaders shown at once. 8, as in the
+      base game; 12; or as many as fit. It never shows more than fit on
+      screen, and the arrows page through the rest.
     - **With Drongo's Leader Ribbons**: only with that mod on. See
       [Compatibility](#compatibility).
   - **Minimap**, with the map's size, up to 250%, and a separate size for its

@@ -50,6 +50,21 @@
 		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RIBBON_YIELDS_DESCRIPTION" Language="it_IT">
 			<Text>Quando le rese di ogni leader compaiono sotto il ritratto: al passaggio del cursore, come nel gioco base; le tue sempre e le altre al passaggio del cursore, come in Civilization VI; o quelle di tutti sempre.</Text>
 		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RIBBON_LEADERS" Language="it_IT">
+			<Text>Leader nella barra</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RIBBON_LEADERS_DESCRIPTION" Language="it_IT">
+			<Text>Il numero massimo di leader che la barra mostra insieme. Non ne mostra mai più di quanti ne entrano sullo schermo, e le frecce scorrono gli altri. Il gioco base ne mostra fino a 8.</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_LEADERS_8" Language="it_IT">
+			<Text>8</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_LEADERS_12" Language="it_IT">
+			<Text>12</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_LEADERS_FIT" Language="it_IT">
+			<Text>Quanti ne entrano</Text>
+		</Replace>
 		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_TRACKER" Language="it_IT">
 			<Text>Monitor mondiale</Text>
 		</Replace>

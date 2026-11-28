@@ -49,6 +49,21 @@
 		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RIBBON_YIELDS_DESCRIPTION" Language="en_US">
 			<Text>When each leader's yields show under their portrait: on hover, as stock; yours always and the others on hover, as in Civilization VI; or everyone's always.</Text>
 		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RIBBON_LEADERS" Language="en_US">
+			<Text>Leaders on the ribbon</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RIBBON_LEADERS_DESCRIPTION" Language="en_US">
+			<Text>The most leaders the ribbon shows at once. It never shows more than fit on screen, and the arrows page through the rest. The base game shows up to 8.</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_LEADERS_8" Language="en_US">
+			<Text>8</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_LEADERS_12" Language="en_US">
+			<Text>12</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_LEADERS_FIT" Language="en_US">
+			<Text>As many as fit</Text>
+		</Replace>
 		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_TRACKER" Language="en_US">
 			<Text>World Tracker</Text>
 		</Replace>

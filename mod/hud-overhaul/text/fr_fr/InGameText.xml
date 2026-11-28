@@ -50,6 +50,21 @@
 		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RIBBON_YIELDS_DESCRIPTION" Language="fr_FR">
 			<Text>Quand les rendements de chaque dirigeant s'affichent sous son portrait : au survol, comme dans le jeu de base ; les vôtres toujours et les autres au survol, comme dans Civilization VI ; ou ceux de tous, toujours.</Text>
 		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RIBBON_LEADERS" Language="fr_FR">
+			<Text>Dirigeants dans le bandeau</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RIBBON_LEADERS_DESCRIPTION" Language="fr_FR">
+			<Text>Le nombre maximum de dirigeants que le bandeau affiche à la fois. Il n'en affiche jamais plus que l'écran ne peut en contenir, et les flèches font défiler les autres. Le jeu de base en affiche jusqu'à 8.</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_LEADERS_8" Language="fr_FR">
+			<Text>8</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_LEADERS_12" Language="fr_FR">
+			<Text>12</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_LEADERS_FIT" Language="fr_FR">
+			<Text>Autant que possible</Text>
+		</Replace>
 		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_TRACKER" Language="fr_FR">
 			<Text>Suivi mondial</Text>
 		</Replace>

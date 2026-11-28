@@ -35,7 +35,7 @@ As in Civ VI, your current research and civic sit under the dock, with a progres
 
 [h2]Leader ribbon[/h2]
 
-The leader ribbon moves into the top right corner, as in Civ VI, smaller and with no gaps between leaders. Your own leader stays in the corner, and each leader you meet lines up to the left. Each leader's yields sit straight under the portrait, with their civ's symbol below. The symbol always shows. You choose when the yields show.
+The leader ribbon moves into the top right corner, as in Civ VI, smaller and with no gaps between leaders. Your own leader stays in the corner, and each leader you meet lines up to the left. Each leader's yields sit straight under the portrait, with their civ's symbol below. The symbol always shows. You choose when the yields show, and how many leaders show at once: 8 as in the base game, 12, or as many as fit.
 
 It adds rows for combat strength, religion with its share of the world, and in the Modern Age ideology. War support is a larger badge on the portrait's corner.
 
