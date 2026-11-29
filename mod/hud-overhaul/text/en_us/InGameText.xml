@@ -568,6 +568,21 @@
 		<Replace Tag="LOC_HUD_OVERHAUL_TIP_LEADER_CLICK" Language="en_US">
 			<Text>Click a leader to open their diplomacy screen.</Text>
 		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_WARS_DESCRIPTION" Language="en_US">
+			<Text>How many leaders you are at war with, with each war's war support and the wars between the leaders you have met in the tooltip.</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_FIGHTING_FOR" Language="en_US">
+			<Text>City-states fighting for {1_Name}</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_YOUR_WARS" Language="en_US">
+			<Text>Your Wars</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_OTHER_WARS" Language="en_US">
+			<Text>Other Wars</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_NO_WARS" Language="en_US">
+			<Text>You are not at war with any leader.</Text>
+		</Replace>
 		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RESOURCES_DESCRIPTION" Language="en_US">
 			<Text>How many empire, city and bonus resources you hold, with each one, where it is assigned and what it does in the tooltip.</Text>
 		</Replace>

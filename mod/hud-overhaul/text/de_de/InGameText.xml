@@ -566,6 +566,21 @@
 		<Replace Tag="LOC_HUD_OVERHAUL_TIP_LEADER_CLICK" Language="de_DE">
 			<Text>Klickt auf einen Anführer, um seinen Diplomatiebildschirm zu öffnen.</Text>
 		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_WARS_DESCRIPTION" Language="de_DE">
+			<Text>Mit wie vielen Anführern Ihr im Krieg seid, mit der Kriegsunterstützung jedes Krieges und den Kriegen zwischen den Anführern, denen Ihr begegnet seid, in der Kurzinfo.</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_FIGHTING_FOR" Language="de_DE">
+			<Text>Stadtstaaten, die für {1_Name} kämpfen</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_YOUR_WARS" Language="de_DE">
+			<Text>Eure Kriege</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_OTHER_WARS" Language="de_DE">
+			<Text>Andere Kriege</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_NO_WARS" Language="de_DE">
+			<Text>Ihr befindet Euch mit keinem Anführer im Krieg.</Text>
+		</Replace>
 		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RESOURCES_DESCRIPTION" Language="de_DE">
 			<Text>Wie viele Reichs-, Stadt- und Bonusressourcen Ihr besitzt, mit jeder einzelnen, wo sie zugewiesen ist und was sie bewirkt, in der Kurzinfo.</Text>
 		</Replace>

@@ -566,6 +566,21 @@
 		<Replace Tag="LOC_HUD_OVERHAUL_TIP_LEADER_CLICK" Language="it_IT">
 			<Text>Fai clic su un leader per aprire la sua schermata diplomatica.</Text>
 		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_WARS_DESCRIPTION" Language="it_IT">
+			<Text>Con quanti leader sei in guerra, con il sostegno bellico di ogni guerra e le guerre tra i leader che hai incontrato nel suggerimento.</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_FIGHTING_FOR" Language="it_IT">
+			<Text>Città-stato che combattono per {1_Name}</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_YOUR_WARS" Language="it_IT">
+			<Text>Le tue guerre</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_OTHER_WARS" Language="it_IT">
+			<Text>Altre guerre</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_NO_WARS" Language="it_IT">
+			<Text>Non sei in guerra con nessun leader.</Text>
+		</Replace>
 		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RESOURCES_DESCRIPTION" Language="it_IT">
 			<Text>Quante risorse dell'impero, cittadine e bonus possiedi, con ciascuna, dove è assegnata e cosa fa nel suggerimento.</Text>
 		</Replace>
