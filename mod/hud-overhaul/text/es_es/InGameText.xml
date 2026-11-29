@@ -50,6 +50,21 @@
 		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RIBBON_YIELDS_DESCRIPTION" Language="es_ES">
 			<Text>Cuándo se muestran los rendimientos de cada líder bajo su retrato: al pasar el cursor, como en el juego base; los tuyos siempre y los demás al pasar el cursor, como en Civilization VI; o los de todos siempre.</Text>
 		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RIBBON_LEADERS" Language="es_ES">
+			<Text>Líderes en la franja</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RIBBON_LEADERS_DESCRIPTION" Language="es_ES">
+			<Text>El máximo de líderes que muestra la franja a la vez. Nunca muestra más de los que caben en pantalla, y las flechas pasan por los demás. El juego base muestra hasta 8.</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_LEADERS_8" Language="es_ES">
+			<Text>8</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_LEADERS_12" Language="es_ES">
+			<Text>12</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_LEADERS_FIT" Language="es_ES">
+			<Text>Tantos como quepan</Text>
+		</Replace>
 		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_TRACKER" Language="es_ES">
 			<Text>Seguimiento mundial</Text>
 		</Replace>

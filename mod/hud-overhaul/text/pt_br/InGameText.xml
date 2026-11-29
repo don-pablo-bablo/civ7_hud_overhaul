@@ -50,6 +50,21 @@
 		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RIBBON_YIELDS_DESCRIPTION" Language="pt_BR">
 			<Text>Quando os rendimentos de cada líder aparecem sob o retrato: ao passar o cursor, como no jogo base; os seus sempre e os outros ao passar o cursor, como em Civilization VI; ou os de todos sempre.</Text>
 		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RIBBON_LEADERS" Language="pt_BR">
+			<Text>Líderes na faixa</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RIBBON_LEADERS_DESCRIPTION" Language="pt_BR">
+			<Text>O máximo de líderes que a faixa mostra de uma vez. Nunca mostra mais do que cabem na tela, e as setas passam pelos demais. O jogo base mostra até 8.</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_LEADERS_8" Language="pt_BR">
+			<Text>8</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_LEADERS_12" Language="pt_BR">
+			<Text>12</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_LEADERS_FIT" Language="pt_BR">
+			<Text>Quantos couberem</Text>
+		</Replace>
 		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_TRACKER" Language="pt_BR">
 			<Text>Rastreador mundial</Text>
 		</Replace>

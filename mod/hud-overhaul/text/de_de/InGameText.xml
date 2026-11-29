@@ -50,6 +50,21 @@
 		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RIBBON_YIELDS_DESCRIPTION" Language="de_DE">
 			<Text>Wann die Erträge jedes Anführers unter seinem Porträt erscheinen: beim Überfahren, wie im Grundspiel; Eure immer und die anderen beim Überfahren, wie in Civilization VI; oder die aller immer.</Text>
 		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RIBBON_LEADERS" Language="de_DE">
+			<Text>Anführer in der Leiste</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RIBBON_LEADERS_DESCRIPTION" Language="de_DE">
+			<Text>Wie viele Anführer die Leiste höchstens auf einmal zeigt. Sie zeigt nie mehr, als auf den Bildschirm passen, und mit den Pfeilen blättert Ihr durch die übrigen. Das Grundspiel zeigt bis zu 8.</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_LEADERS_8" Language="de_DE">
+			<Text>8</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_LEADERS_12" Language="de_DE">
+			<Text>12</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_LEADERS_FIT" Language="de_DE">
+			<Text>So viele wie passen</Text>
+		</Replace>
 		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_TRACKER" Language="de_DE">
 			<Text>Weltübersicht</Text>
 		</Replace>

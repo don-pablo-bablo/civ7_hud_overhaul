@@ -50,6 +50,21 @@
 		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RIBBON_YIELDS_DESCRIPTION" Language="pl_PL">
 			<Text>Kiedy plony każdego przywódcy widać pod jego portretem: po najechaniu kursorem, jak w podstawowej grze; twoje zawsze, a innych po najechaniu, jak w Civilization VI; albo wszystkich zawsze.</Text>
 		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RIBBON_LEADERS" Language="pl_PL">
+			<Text>Przywódcy na pasku</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RIBBON_LEADERS_DESCRIPTION" Language="pl_PL">
+			<Text>Najwięcej przywódców, ilu pasek pokazuje naraz. Nigdy nie pokazuje więcej, niż mieści się na ekranie, a strzałki przewijają pozostałych. Podstawowa gra pokazuje do 8.</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_LEADERS_8" Language="pl_PL">
+			<Text>8</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_LEADERS_12" Language="pl_PL">
+			<Text>12</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_LEADERS_FIT" Language="pl_PL">
+			<Text>Tylu, ilu się zmieści</Text>
+		</Replace>
 		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_TRACKER" Language="pl_PL">
 			<Text>Monitor świata</Text>
 		</Replace>

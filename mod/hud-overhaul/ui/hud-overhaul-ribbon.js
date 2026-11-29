@@ -5,7 +5,8 @@
 // portrait, with the badge at its foot.
 // The player picks in Options > Add-ons when the yields show: on hover for
 // everyone, as stock; yours always and the others on hover, as Civ VI; or
-// everyone's always.
+// everyone's always. They also pick the most leaders shown at once: 8 as
+// stock, 12, or as many as fit.
 //
 // In game this module adds its stylesheet to <head>, where it outlives the
 // HUD rebuilds, keeps a copy of each civ symbol at the panel's bottom, and
@@ -28,7 +29,7 @@ import { addOptions, enabled, ENABLED_EVENT, onPart, onSize, onTextSize, OPTION_
 const rem = (px) => `${(px / 18).toFixed(4)}rem`;
 const TAG = "[hud-overhaul]";
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "18";
+const BUILD = "22";
 const SYMBOL = "hud-overhaul-civ-symbol";
 const IMAGE = "hud-overhaul-civ-symbol__image"; // the symbol inside the badge's disc
 const IN_SLOT = "hud-overhaul-civ-symbol--in-slot"; // on the badge when the religion slot is empty
@@ -46,7 +47,6 @@ const KEEP_OPEN = "hud-overhaul-open"; // on an entry whose panel stays open
 const SCALE = 0.8; // the ribbon's size against stock, at the player's 100%
 export const ICON = 20; // px: each yield row's icon, bigger than stock's 16 to suit the numbers
 const ROW = 21; // px: each yield row
-const MOST_LEADERS = 8; // stock's most on a wide screen
 const STEP = 91; // px at 1080p from one stock entry to the next, until measured
 const CLEARANCE = 24; // px at 1080p kept clear right of the rings
 const FITTED = "hudOverhaulFitted"; // on a ribbon component once it fits its leaders
@@ -306,14 +306,20 @@ export function markBareRelations(root) {
 // panel-diplo-ribbon.js) and pages through the rest with arrows. This
 // ribbon is smaller and starts in the corner, so it shows as many as fit
 // between the screen's right edge and the age, tech and civic rings, the
-// nearest thing to the portraits' left, up to stock's 8. If not all fit,
-// one leader's space goes to the arrows.
+// nearest thing to the portraits' left, up to the most the player allows:
+// stock's 8 unless changed in the options. If not all fit, one leader's
+// space goes to the arrows.
 //
 // populateFlags sets numLeadersToShow and reads it back, so the property
 // becomes one that keeps stock's value and answers with the fitted one. The
 // entries are measured after each draw; populateFlags removes them before
 // it reads the count. The game's modules load only in game, so the mock
 // can import this file.
+//
+// populateFlags draws nothing when the count shown is the same as last
+// time, so a leader met while the ribbon is at its most would get no
+// portrait and no arrows. When the number of leaders changes, the property
+// clears that last count so the ribbon redraws.
 let game = null; // { InterfaceMode, DiploRibbonData } once loaded
 let step = 0; // px between entries, as last measured
 function leadersToShow(stock) {
@@ -325,7 +331,7 @@ function leadersToShow(stock) {
 	const each = step || remPx(STEP * SCALE * size("ribbon"));
 	let fit = Math.floor((window.innerWidth - left) / each);
 	if (fit < DiploRibbonData.playerData.length) fit -= 1;
-	return Math.max(1, Math.min(MOST_LEADERS, fit));
+	return Math.max(1, Math.min(mostLeaders(), fit));
 }
 
 // px on screen for px at 1080p.
@@ -342,9 +348,17 @@ function fitLeaders(root) {
 	if (shown.length > 1) step = Math.abs(shown[0].getBoundingClientRect().left - shown[1].getBoundingClientRect().left);
 	if (!component[FITTED]) {
 		let stock = component.numLeadersToShow;
+		let leaders = game.DiploRibbonData.playerData.length;
 		Object.defineProperty(component, "numLeadersToShow", {
 			configurable: true,
-			get: () => leadersToShow(stock),
+			get: () => {
+				const now = game.DiploRibbonData.playerData.length;
+				if (now !== leaders) {
+					leaders = now;
+					component.prevNumLeadersShown = 0;
+				}
+				return leadersToShow(stock);
+			},
 			set: (value) => {
 				stock = value;
 			},
@@ -401,6 +415,23 @@ function keepOpen(root) {
 	}
 }
 
+// The most leaders shown at once: 8, 12, or Infinity for as many as fit.
+const LEADER_CHOICES = [
+	{ label: "LOC_HUD_OVERHAUL_OPTION_LEADERS_8", value: 8 },
+	{ label: "LOC_HUD_OVERHAUL_OPTION_LEADERS_12", value: 12 },
+	{ label: "LOC_HUD_OVERHAUL_OPTION_LEADERS_FIT", value: "fit" },
+];
+
+function readMostLeaders() {
+	const value = readSettings().ribbonLeaders;
+	return LEADER_CHOICES.some((choice) => choice.value === value) ? value : 8;
+}
+
+function mostLeaders() {
+	const value = readMostLeaders();
+	return value === "fit" ? Infinity : value;
+}
+
 const CHOICES = [
 	{ label: "LOC_HUD_OVERHAUL_OPTION_ON_HOVER", value: "hover" },
 	{ label: "LOC_HUD_OVERHAUL_OPTION_OWN", value: "own" },
@@ -428,6 +459,27 @@ function addOption() {
 				}
 				const harness = document.querySelector(".harness");
 				if (harness) keepOpen(harness);
+			},
+		},
+		{
+			type: OptionType.Dropdown,
+			id: "hud-overhaul-option-ribbon-leaders",
+			part: "ribbon",
+			label: "LOC_HUD_OVERHAUL_OPTION_RIBBON_LEADERS",
+			description: "LOC_HUD_OVERHAUL_OPTION_RIBBON_LEADERS_DESCRIPTION",
+			dropdownItems: LEADER_CHOICES,
+			initListener: (info) => {
+				info.selectedItemIndex = LEADER_CHOICES.findIndex((choice) => choice.value === readMostLeaders());
+			},
+			updateListener: (info, index) => {
+				const value = LEADER_CHOICES[index]?.value ?? 8;
+				try {
+					writeSetting("ribbonLeaders", value);
+				} catch (error) {
+					console.error(`${TAG} ribbon: cannot save setting: ${error}`);
+				}
+				const harness = document.querySelector(".harness");
+				if (harness) fitLeaders(harness);
 			},
 		},
 	]);
@@ -465,9 +517,9 @@ if (typeof engine !== "undefined") {
 	try {
 		const restyle = () => setStyle("hud-overhaul-ribbon", partOn("ribbon") ? styles(textOffset(), size("ribbon"), size("topBar")) : null);
 		restyle();
-		onTextSize(restyle);
-		// A new size, or the part off or on, changes how many leaders fit,
-		// once the ribbon has redrawn.
+		// A new ribbon or text size, or the part off or on, changes how many
+		// leaders fit once the ribbon has redrawn. So do the rings' size and
+		// part, as the ribbon stops short of them.
 		const refit = () => {
 			restyle();
 			step = 0;
@@ -476,8 +528,9 @@ if (typeof engine !== "undefined") {
 				if (harness) fitLeaders(harness);
 			});
 		};
-		onSize(["ribbon", "topBar"], refit);
-		onPart(["ribbon"], refit);
+		onTextSize(refit);
+		onSize(["ribbon", "topBar", "dock"], refit);
+		onPart(["ribbon", "dock"], refit);
 		// Turning the mod off or on changes the count fitLeaders gives.
 		window.addEventListener(ENABLED_EVENT, () => {
 			const harness = document.querySelector(".harness");
