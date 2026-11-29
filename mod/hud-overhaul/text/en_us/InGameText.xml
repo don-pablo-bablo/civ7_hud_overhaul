@@ -562,6 +562,12 @@
 		<Replace Tag="LOC_HUD_OVERHAUL_TIP_CITY_STATE_CLICK" Language="en_US">
 			<Text>Click one to open its diplomacy screen.</Text>
 		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_LEADERS_DESCRIPTION" Language="en_US">
+			<Text>How many leaders stand with you at each level, from allied to hostile, with every leader you have met, the number behind how they stand and what made it in the tooltip.</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_LEADER_CLICK" Language="en_US">
+			<Text>Click a leader to open their diplomacy screen.</Text>
+		</Replace>
 		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RESOURCES_DESCRIPTION" Language="en_US">
 			<Text>How many empire, city and bonus resources you hold, with each one, where it is assigned and what it does in the tooltip.</Text>
 		</Replace>

@@ -17,6 +17,7 @@ It adds these to the game's gold, science, culture, happiness, influence and set
 [*]Great works
 [*]Religion
 [*]City-states and independents
+[*]Relationships with the other leaders
 [*]Victory standings
 [/list]
 

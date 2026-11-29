@@ -560,6 +560,12 @@
 		<Replace Tag="LOC_HUD_OVERHAUL_TIP_CITY_STATE_CLICK" Language="pt_BR">
 			<Text>Clique em uma para abrir a tela de diplomacia dela.</Text>
 		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_LEADERS_DESCRIPTION" Language="pt_BR">
+			<Text>Quantos líderes estão em cada nível de relação com você, de aliado a hostil, com cada líder que você encontrou, o número por trás da relação e o que a formou na dica de tela.</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_LEADER_CLICK" Language="pt_BR">
+			<Text>Clique em um líder para abrir a tela de diplomacia dele.</Text>
+		</Replace>
 		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RESOURCES_DESCRIPTION" Language="pt_BR">
 			<Text>Quantos recursos de império, de cidade e de bônus você tem, com cada um, onde está atribuído e o que faz na dica de tela.</Text>
 		</Replace>

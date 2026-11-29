@@ -7,7 +7,7 @@
 <Mod id="pablo-top-bar-tooltips" version="1.2.1" xmlns="ModInfo">
 	<Properties>
 		<Name>Pablo's Top Bar and Tooltips</Name>
-		<Description>The top bar from Pablo's HUD Overhaul on its own: coloured yield pills, more pills for your units, settlements, happiness, trade, resources, treasure, great works, religion, city-states and victories, on one row or two, and a detailed tooltip on each that can be locked open. Each pill can be turned off, and the top bar and tooltips resized. Does nothing while Pablo's HUD Overhaul is on, which has all of this. Options are in Options > Add-ons.</Description>
+		<Description>The top bar from Pablo's HUD Overhaul on its own: coloured yield pills, more pills for your units, settlements, happiness, trade, resources, treasure, great works, religion, city-states, relationships and victories, on one row or two, and a detailed tooltip on each that can be locked open. Each pill can be turned off, and the top bar and tooltips resized. Does nothing while Pablo's HUD Overhaul is on, which has all of this. Options are in Options > Add-ons.</Description>
 		<Authors>Pablo</Authors>
 		<AffectsSavedGames>0</AffectsSavedGames>
 		<Package>Mod</Package>
@@ -43,6 +43,7 @@
 					<Item>ui/hud-overhaul-greatworks.js</Item>
 					<Item>ui/hud-overhaul-religion.js</Item>
 					<Item>ui/hud-overhaul-citystates.js</Item>
+					<Item>ui/hud-overhaul-leaders.js</Item>
 					<Item>ui/hud-overhaul-victories.js</Item>
 					<Item>ui/hud-overhaul-rows.js</Item>
 					<Item>ui/hud-overhaul-tooltips.js</Item>

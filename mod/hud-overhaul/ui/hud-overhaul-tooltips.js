@@ -16,6 +16,8 @@
 // - Great works: where each is displayed and what it yields.
 // - Religion: your beliefs, the religion of each settlement's urban and
 //   rural people, and each religion's share of the world.
+// - Leaders: every leader you have met by how they stand with you, with the
+//   number behind it, and locked, what made it.
 // - City-states: the city-states you are suzerain of with their bonus, the
 //   independents you are befriending, how fast and who leads, the other city-states
 //   with their suzerain, and the other independents you have met, each
@@ -60,6 +62,7 @@ import { greatWorks, ICON as GREAT_WORKS, LEAD as GREAT_WORKS_ICON, openGreatWor
 import { CLASSES as RESOURCE_CLASSES, holdings, ICON as RESOURCES } from "./hud-overhaul-resources.js";
 import { openReligion, religion, ICON as RELIGION } from "./hud-overhaul-religion.js";
 import { cityStates, ICON as CITY_STATES, SYMBOL as CITY_STATE_SYMBOL } from "./hud-overhaul-citystates.js";
+import { ICON as LEADERS, leaders, STANDINGS } from "./hud-overhaul-leaders.js";
 import { ICON as TRADE, merchants, partners, tradeRoutes } from "./hud-overhaul-trade.js";
 import { convoyAge, convoys, ICON as TREASURE, idleTreasure } from "./hud-overhaul-treasure.js";
 import { CITY_COLOUR, cityLimit, happinessRoom, LIMIT_COLOUR, TOWN_COLOUR } from "./hud-overhaul-settlements.js";
@@ -70,7 +73,7 @@ import { ICON as VICTORIES, ordinal, standings, victoryClasses } from "./hud-ove
 
 const TAG = "[hud-overhaul]";
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "119";
+const BUILD = "124";
 const COMPONENT = "hud-overhaul-tooltips";
 const PINNED = "hud-overhaul-tip-pinned";
 const QUIET = "hud-overhaul-tip-quiet"; // on <html> while one is locked and the mouse is on the top bar
@@ -148,6 +151,7 @@ ${COMPONENT} { display: none; }
 .hud-overhaul-tip-bar { height: ${rem(3)}; border-radius: ${rem(2)}; margin: ${rem(1)} 0 ${rem(2)} ${rem(26)}; }
 .hud-overhaul-tip-negative { color: #e0715f; }
 .hud-overhaul-tip-positive { color: #8fc27a; }
+.hud-overhaul-tip-reason { color: #a9b0bb; padding: 0; }
 /* A city-state's row: its name whole and its value on the right, then a
    line under it lined up with the name. */
 .hud-overhaul-tip-cs .hud-overhaul-tip-name { flex: 1 0 auto; white-space: nowrap; }
@@ -1520,6 +1524,78 @@ function befriendLines(box, actions, detailed) {
 	}
 }
 
+// A leader on two lines: their portrait at the trade tooltip's size, their
+// name and on the right the number behind how they stand with you, green
+// above nothing and red below; under the name, their civilization. Locked, what made the number follows,
+// and a click opens their diplomacy screen, as the leader ribbon's does.
+function leaderRow(box, leader, detailed) {
+	let host = box;
+	if (detailed) {
+		host = div("");
+		box.append(host);
+		clickable(host, () => {
+			closePinned();
+			window.dispatchEvent(new RaiseDiplomacyEvent(leader.id));
+		});
+	}
+	const value = div(leader.level > 0 ? "hud-overhaul-tip-positive" : "", signed(leader.level));
+	row(host, leader.portrait, leader.name, "", value, null, leader.level < 0);
+	const line = host.lastChild;
+	portraitSize(line);
+	line.classList.add("hud-overhaul-tip-cs");
+	const under = div("hud-overhaul-tip-cs-under font-body text-2xs");
+	under.append(div("hud-overhaul-tip-tag", leader.civ));
+	host.append(under);
+	if (!detailed) return;
+	// Set in from the civilization's name and lighter, as a city-state's
+	// bonus is, so the two do not run together.
+	for (const [i, reason] of leader.reasons.entries()) {
+		const el = div("hud-overhaul-tip-row hud-overhaul-tip-reason font-body text-2xs");
+		const name = div("hud-overhaul-tip-name");
+		// The game's own text, which can hold its icons.
+		name.innerHTML = reason.name;
+		el.append(name, div(`hud-overhaul-tip-value ${reason.amount > 0 ? "hud-overhaul-tip-positive" : "hud-overhaul-tip-negative"}`, signed(reason.amount)));
+		el.style.marginLeft = rem(CS_INDENT + 6);
+		if (!i) el.style.marginTop = rem(3);
+		host.append(el);
+	}
+}
+
+// Every leader you have met under how they stand with you, allies first, then from Helpful to Hostile, the friendliest first in each, and
+// how many you have not met. Locked, each with what made their number, and
+// each heading closes and opens its group.
+function leadersPanel(detailed) {
+	const player = Players.get(GameContext.localObserverID);
+	const box = div(`hud-overhaul-tip ${WIDE}`);
+	if (!player?.Diplomacy) return box;
+	const { met, unmet } = leaders(player);
+	head(box, Locale.compose("LOC_DIPLOMACY_ACTIONS_RELATIONSHIPS_HEADER"));
+	for (const [key, name, url] of STANDINGS) {
+		const list = met.filter((leader) => leader.standing == key);
+		if (!list.length) continue;
+		const at = box.children.length;
+		const open = group(box, `leaders-${key}`, `${Locale.compose(name)} (${list.length})`, null, detailed, list.length);
+		// The level's icon before its name, as the pill shows it.
+		const heading = box.children[at];
+		const label = div("hud-overhaul-tip-line");
+		label.append(icon(url, 16, 4), div("", heading.firstChild.textContent));
+		// The game's browser has no replaceWith.
+		heading.removeChild(heading.firstChild);
+		heading.insertBefore(label, heading.firstChild);
+		if (!open) continue;
+		for (const [i, leader] of list.entries()) {
+			if (detailed && i) rule(box);
+			leaderRow(box, leader, detailed);
+		}
+	}
+	if (unmet) {
+		rule(box);
+		row(box, null, Locale.compose("LOC_LEADER_UNMET_NAME"), "", String(unmet), null);
+	}
+	if (detailed && met.length) message(box, Locale.compose("LOC_HUD_OVERHAUL_TIP_LEADER_CLICK"));
+	return box;
+}
+
 // Resources per line in the hovered tooltip.
 const RESOURCES_PER_LINE = 7;
 
@@ -1811,6 +1887,7 @@ const PANELS = [
 	[GREAT_WORKS, "hud-overhaul-tip-greatworks", greatWorksPanel, openGreatWorks],
 	[RELIGION, "hud-overhaul-tip-religion", religionPanel, openReligion],
 	[CITY_STATES, "hud-overhaul-tip-citystates", cityStatesPanel, null],
+	[LEADERS, "hud-overhaul-tip-leaders", leadersPanel, null],
 	[UNITS, "hud-overhaul-tip-units", unitsPanel, null],
 ];
 

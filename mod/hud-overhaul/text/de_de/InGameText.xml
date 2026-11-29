@@ -560,6 +560,12 @@
 		<Replace Tag="LOC_HUD_OVERHAUL_TIP_CITY_STATE_CLICK" Language="de_DE">
 			<Text>Klickt auf einen, um seinen Diplomatiebildschirm zu öffnen.</Text>
 		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_LEADERS_DESCRIPTION" Language="de_DE">
+			<Text>Wie viele Anführer auf jeder Stufe zu Euch stehen, von verbündet bis feindselig, mit jedem Anführer, dem Ihr begegnet seid, der Zahl hinter ihrer Haltung und dem, was sie bestimmt hat, in der Kurzinfo.</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_LEADER_CLICK" Language="de_DE">
+			<Text>Klickt auf einen Anführer, um seinen Diplomatiebildschirm zu öffnen.</Text>
+		</Replace>
 		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RESOURCES_DESCRIPTION" Language="de_DE">
 			<Text>Wie viele Reichs-, Stadt- und Bonusressourcen Ihr besitzt, mit jeder einzelnen, wo sie zugewiesen ist und was sie bewirkt, in der Kurzinfo.</Text>
 		</Replace>
