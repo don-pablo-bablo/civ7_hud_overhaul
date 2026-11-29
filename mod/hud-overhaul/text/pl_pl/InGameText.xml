@@ -560,6 +560,12 @@
 		<Replace Tag="LOC_HUD_OVERHAUL_TIP_CITY_STATE_CLICK" Language="pl_PL">
 			<Text>Kliknij, aby otworzyć ekran dyplomacji.</Text>
 		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_LEADERS_DESCRIPTION" Language="pl_PL">
+			<Text>Ilu przywódców jest na każdym poziomie stosunków z tobą, od sojuszu do wrogości, a w podpowiedzi każdy napotkany przywódca, liczba stojąca za stosunkami i to, co je ukształtowało.</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_LEADER_CLICK" Language="pl_PL">
+			<Text>Kliknij przywódcę, aby otworzyć jego ekran dyplomacji.</Text>
+		</Replace>
 		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RESOURCES_DESCRIPTION" Language="pl_PL">
 			<Text>Ile masz zasobów imperium, miejskich i dodatkowych, a w podpowiedzi każdy z nich, gdzie jest przydzielony i co daje.</Text>
 		</Replace>
