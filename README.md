@@ -313,6 +313,12 @@ support bar, then the wars between the leaders you have met. The detailed
 tooltip adds the city-states at war with you because the enemy is their
 suzerain, and a click on a war opens the enemy's diplomacy screen.
 
+### Diplomacy panel
+
+A click on the city-states, relationships or wars pill opens a window with
+a tab for each, showing its detailed tooltip in two columns. A click on a
+leader or city-state there opens their diplomacy screen.
+
 ### Victory standings
 
 Your place in the military, cultural, economic and scientific victories.

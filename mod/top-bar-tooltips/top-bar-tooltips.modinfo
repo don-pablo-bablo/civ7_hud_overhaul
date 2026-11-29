@@ -48,6 +48,7 @@
 					<Item>ui/hud-overhaul-victories.js</Item>
 					<Item>ui/hud-overhaul-rows.js</Item>
 					<Item>ui/hud-overhaul-tooltips.js</Item>
+					<Item>ui/hud-overhaul-diplomacy.js</Item>
 				</UIScripts>
 				<!-- HUD Overhaul's text, then this mod's option headings over it. -->
 				<UpdateText>

@@ -93,6 +93,10 @@
 					<!-- Detailed tooltips on the top bar's pills, which can be locked open.
 					     After the celebration script, whose countdown they show. -->
 					<Item>ui/hud-overhaul-tooltips.js</Item>
+					<!-- The diplomacy panel, with a tab for each of the city-states, leaders
+					     and wars pills' tooltips, opened from those pills. After the
+					     tooltips, whose panels it shows. -->
+					<Item>ui/hud-overhaul-diplomacy.js</Item>
 					<!-- A compact leader ribbon: yields straight under the portrait, and its
 					     option. -->
 					<Item>ui/hud-overhaul-ribbon.js</Item>

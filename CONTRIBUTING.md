@@ -32,6 +32,7 @@ replacing them. Each script in `ui/` is listed in the modinfo.
 | `.../ui/hud-overhaul-victories.js` | your place in each victory as a pill in the top bar, through the game's mod slot, the standings its tooltip reads, and its option |
 | `.../ui/hud-overhaul-rows.js` | the top bar's pills on one row or two in a fixed order: moves the game's pills into the mods' slot, adds a line break, puts the victories at the end of the first row, and wraps what does not fit before the top right corner; moves other mods' pills from after the slot into it; the top bar's size, and the option for the rows |
 | `.../ui/hud-overhaul-tooltips.js` | detailed tooltips on the top bar's pills, as components through `data-tooltip-component`, locked open with the inspect key |
+| `.../ui/hud-overhaul-diplomacy.js` | the diplomacy panel: a window with a tab for each of the city-states, relationships and wars tooltips, in two columns, opened by a click on those pills |
 | `.../ui/hud-overhaul-ribbon.js` | the compact leader ribbon and its option |
 | `.../ui/hud-overhaul-strength.js` | combat strength by Drongo's formula, for the units tooltip and the ribbon's row |
 | `.../ui/hud-overhaul-military.js` | combat strength, by Drongo's formula, as a row in the leader ribbon, through the ribbon's own data |
