@@ -18,6 +18,8 @@
 //   rural people, and each religion's share of the world.
 // - Leaders: every leader you have met by how they stand with you, with the
 //   number behind it, and locked, what made it.
+// - Wars: each of your wars with its war support, as the diplomacy screen
+//   draws it, and the wars between the leaders you have met.
 // - City-states: the city-states you are suzerain of with their bonus, the
 //   independents you are befriending, how fast and who leads, the other city-states
 //   with their suzerain, and the other independents you have met, each
@@ -63,6 +65,7 @@ import { CLASSES as RESOURCE_CLASSES, holdings, ICON as RESOURCES } from "./hud-
 import { openReligion, religion, ICON as RELIGION } from "./hud-overhaul-religion.js";
 import { cityStates, ICON as CITY_STATES, SYMBOL as CITY_STATE_SYMBOL } from "./hud-overhaul-citystates.js";
 import { ICON as LEADERS, leaders, STANDINGS } from "./hud-overhaul-leaders.js";
+import { ICON as WARS, wars } from "./hud-overhaul-wars.js";
 import { ICON as TRADE, merchants, partners, tradeRoutes } from "./hud-overhaul-trade.js";
 import { convoyAge, convoys, ICON as TREASURE, idleTreasure } from "./hud-overhaul-treasure.js";
 import { CITY_COLOUR, cityLimit, happinessRoom, LIMIT_COLOUR, TOWN_COLOUR } from "./hud-overhaul-settlements.js";
@@ -73,7 +76,7 @@ import { ICON as VICTORIES, ordinal, standings, victoryClasses } from "./hud-ove
 
 const TAG = "[hud-overhaul]";
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "124";
+const BUILD = "130";
 const COMPONENT = "hud-overhaul-tooltips";
 const PINNED = "hud-overhaul-tip-pinned";
 const QUIET = "hud-overhaul-tip-quiet"; // on <html> while one is locked and the mouse is on the top bar
@@ -152,6 +155,17 @@ ${COMPONENT} { display: none; }
 .hud-overhaul-tip-negative { color: #e0715f; }
 .hud-overhaul-tip-positive { color: #8fc27a; }
 .hud-overhaul-tip-reason { color: #a9b0bb; padding: 0; }
+/* A war, as the diplomacy screen draws it: two portraits either side of
+   its name, its war support bar and the lead. */
+.hud-overhaul-tip-war { display: flex; flex-direction: row; align-items: center; padding: ${rem(4)} ${rem(4)}; margin-top: ${rem(2)}; border-radius: ${rem(3)}; }
+.hud-overhaul-tip-war-mine { background-image: linear-gradient(to right, rgba(90, 150, 90, 0.28), rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0) 60%, rgba(180, 70, 60, 0.28)); }
+.hud-overhaul-tip-war-middle { display: flex; flex-direction: column; align-items: center; flex: 1 1 auto; margin: 0 ${rem(8)}; }
+.hud-overhaul-tip-war-name { color: #e5d2ac; letter-spacing: 0.08em; text-align: center; }
+.hud-overhaul-tip-war-bar { position: relative; align-self: stretch; height: ${rem(9)}; margin: ${rem(3)} 0 ${rem(1)}; border: ${rem(1)} solid #53565D; background-color: #15171c; }
+.hud-overhaul-tip-war-centre { position: absolute; left: 50%; top: 0; bottom: 0; width: ${rem(1)}; background-color: #53565D; }
+.hud-overhaul-tip-war-fill { position: absolute; top: 0; bottom: 0; background-color: #c8a85a; }
+.hud-overhaul-tip-war-label { margin: ${rem(4)} 0 ${rem(1)}; }
+
 /* A city-state's row: its name whole and its value on the right, then a
    line under it lined up with the name. */
 .hud-overhaul-tip-cs .hud-overhaul-tip-name { flex: 1 0 auto; white-space: nowrap; }
@@ -1596,6 +1610,78 @@ function leadersPanel(detailed) {
 	return box;
 }
 
+// The war support bar's reach each way: a lead of this many envoys or more
+// fills its half, as the diplomacy screen caps it (panel-diplomacy-actions.js).
+const SUPPORT_CAP = 20;
+// The portraits either side of a war, large enough to stand by the bar and
+// the lead under it.
+const WAR_PORTRAIT = 52;
+
+// One war as the diplomacy screen draws it: the left side's portrait, the
+// war's name over its war support bar and the left side's lead under it,
+// and the right side's portrait. In yours you are on the left, with the
+// card green on your side and red on theirs; in others', who declared it.
+// The bar fills from the middle toward the side that leads. Locked, one of
+// yours lists the city-states at war with you because the enemy is their
+// suzerain, and a click opens the enemy's diplomacy screen.
+function warCard(box, war, mine, detailed) {
+	let host = box;
+	if (detailed && mine) {
+		host = div("");
+		box.append(host);
+		clickable(host, () => {
+			closePinned();
+			window.dispatchEvent(new RaiseDiplomacyEvent(war.right.id));
+		});
+	}
+	const card = div(`hud-overhaul-tip-war${mine ? " hud-overhaul-tip-war-mine" : ""}`);
+	const middle = div("hud-overhaul-tip-war-middle");
+	middle.append(div("hud-overhaul-tip-war-name font-title text-2xs uppercase", war.name));
+	const bar = div("hud-overhaul-tip-war-bar");
+	const fill = div("hud-overhaul-tip-war-fill");
+	fill.style.width = `${(Math.min(Math.abs(war.support), SUPPORT_CAP) / SUPPORT_CAP) * 50}%`;
+	// A lead fills toward the side that has it.
+	if (war.support > 0) fill.style.right = "50%";
+	else fill.style.left = "50%";
+	bar.append(div("hud-overhaul-tip-war-centre"), fill);
+	middle.append(bar, div("font-title text-xs", signed(war.support)));
+	card.append(icon(war.left.portrait, WAR_PORTRAIT), middle, icon(war.right.portrait, WAR_PORTRAIT));
+	host.append(card);
+	if (!detailed || !war.cityStates.length) return;
+	host.append(div("hud-overhaul-tip-war-label hud-overhaul-tip-tag font-body text-2xs", Locale.compose("LOC_HUD_OVERHAUL_TIP_FIGHTING_FOR", war.right.name)));
+	for (const cityState of war.cityStates) {
+		row(host, cityState.icon, cityState.name, "", "", null);
+		portraitSize(host.lastChild);
+	}
+}
+
+// Your wars, longest first, then the wars between the leaders you have
+// met. Locked, every war rather than the first few, and each heading
+// closes and opens its group.
+function warsPanel(detailed) {
+	const player = Players.get(GameContext.localObserverID);
+	const box = div(`hud-overhaul-tip ${WIDE}`);
+	if (!player?.Diplomacy) return box;
+	const { mine, others } = wars(player);
+	head(box, Locale.compose("LOC_DIPLOMACY_WARS_HEADER"));
+	if (!mine.length) message(box, Locale.compose("LOC_HUD_OVERHAUL_TIP_NO_WARS"));
+	else if (group(box, "wars-mine", `${Locale.compose("LOC_HUD_OVERHAUL_TIP_YOUR_WARS")} (${mine.length})`, null, detailed, mine.length)) {
+		for (const [i, war] of mine.entries()) {
+			if (detailed && i) rule(box);
+			warCard(box, war, true, detailed);
+		}
+	}
+	if (others.length && group(box, "wars-others", `${Locale.compose("LOC_HUD_OVERHAUL_TIP_OTHER_WARS")} (${others.length})`, null, detailed, others.length)) {
+		for (const [i, war] of (detailed ? others : others.slice(0, MAX_ROWS)).entries()) {
+			if (detailed && i) rule(box);
+			warCard(box, war, false, detailed);
+		}
+		if (!detailed) more(box, others.length - MAX_ROWS);
+	}
+	if (detailed && mine.length) message(box, Locale.compose("LOC_HUD_OVERHAUL_TIP_LEADER_CLICK"));
+	return box;
+}
+
 // Resources per line in the hovered tooltip.
 const RESOURCES_PER_LINE = 7;
 
@@ -1888,6 +1974,7 @@ const PANELS = [
 	[RELIGION, "hud-overhaul-tip-religion", religionPanel, openReligion],
 	[CITY_STATES, "hud-overhaul-tip-citystates", cityStatesPanel, null],
 	[LEADERS, "hud-overhaul-tip-leaders", leadersPanel, null],
+	[WARS, "hud-overhaul-tip-wars", warsPanel, null],
 	[UNITS, "hud-overhaul-tip-units", unitsPanel, null],
 ];
 

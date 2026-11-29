@@ -3,9 +3,9 @@
 HUD Overhaul makes the main screen's panels smaller and sets them flush
 with the screen's edges, as in Civilization VI. The top bar gets pills for
 food, production, your units, happiness levels, trade routes, resources,
-treasure convoys, great works, religion, city-states, relationships and
-victory standings. Hover a pill for a summary of where its number comes
-from, or click it for each settlement's figures by source. Each part
+treasure convoys, great works, religion, city-states, relationships, wars
+and victory standings. Hover a pill for a summary of where its number
+comes from, or click it for each settlement's figures by source. Each part
 follows the game's text size and UI scaling, and can be resized or given
 back to the game.
 
@@ -54,6 +54,7 @@ science, culture, happiness, influence and settlements:
 - Religion
 - City-states and independents
 - Relationships with the other leaders
+- Wars
 - Victory standings
 
 The pills sit on two rows, with room between them, or on one row if you
@@ -303,6 +304,14 @@ under each level with the number behind it, which tells two Neutral leaders
 apart: one at -15 and one at +27. The detailed tooltip adds what made each
 number, as the diplomacy screen shows it one leader at a time, and a click
 on a leader opens their diplomacy screen.
+
+### Wars
+
+How many leaders you are at war with. The tooltip draws each of your wars
+as the diplomacy screen does, with both leaders' portraits and the war
+support bar, then the wars between the leaders you have met. The detailed
+tooltip adds the city-states at war with you because the enemy is their
+suzerain, and a click on a war opens the enemy's diplomacy screen.
 
 ### Victory standings
 

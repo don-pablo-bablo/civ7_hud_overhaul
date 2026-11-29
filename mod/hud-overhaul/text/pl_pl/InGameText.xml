@@ -566,6 +566,21 @@
 		<Replace Tag="LOC_HUD_OVERHAUL_TIP_LEADER_CLICK" Language="pl_PL">
 			<Text>Kliknij przywódcę, aby otworzyć jego ekran dyplomacji.</Text>
 		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_WARS_DESCRIPTION" Language="pl_PL">
+			<Text>Z iloma przywódcami toczysz wojnę, a w podpowiedzi poparcie dla każdej wojny i wojny między napotkanymi przywódcami.</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_FIGHTING_FOR" Language="pl_PL">
+			<Text>Miasta-państwa walczące po stronie: {1_Name}</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_YOUR_WARS" Language="pl_PL">
+			<Text>Twoje wojny</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_OTHER_WARS" Language="pl_PL">
+			<Text>Inne wojny</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_NO_WARS" Language="pl_PL">
+			<Text>Nie toczysz wojny z żadnym przywódcą.</Text>
+		</Replace>
 		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RESOURCES_DESCRIPTION" Language="pl_PL">
 			<Text>Ile masz zasobów imperium, miejskich i dodatkowych, a w podpowiedzi każdy z nich, gdzie jest przydzielony i co daje.</Text>
 		</Replace>

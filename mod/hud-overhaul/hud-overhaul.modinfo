@@ -82,6 +82,9 @@
 					<!-- Allies and wars, in the top bar, with every leader you have met in
 					     its tooltip, and its option. -->
 					<Item>ui/hud-overhaul-leaders.js</Item>
+					<!-- The leaders you are at war with, in the top bar, with every war in
+					     its tooltip, and its option. -->
+					<Item>ui/hud-overhaul-wars.js</Item>
 					<!-- Your place in each victory, in the top bar, and its option. -->
 					<Item>ui/hud-overhaul-victories.js</Item>
 					<!-- The top bar's pills on two rows, in a fixed order. After the

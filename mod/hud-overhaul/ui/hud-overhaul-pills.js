@@ -50,6 +50,7 @@ export const PILLS = [
 	["hud-overhaul-religion-entry", "200, 185, 140"],
 	["hud-overhaul-citystates-entry", "60, 160, 190"],
 	["hud-overhaul-leaders-entry", "150, 125, 200"],
+	["hud-overhaul-wars-entry", "190, 75, 65"],
 	["hud-overhaul-units-entry", "225, 195, 150"],
 ];
 
@@ -135,7 +136,7 @@ export function render(fixture) {
 
 const TAG = "[hud-overhaul]";
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "24";
+const BUILD = "25";
 
 function apply() {
 	setStyle("hud-overhaul-pills", styles(textOffset()));

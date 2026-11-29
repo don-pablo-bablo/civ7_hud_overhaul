@@ -52,7 +52,7 @@ import { addOptions, enabled, onSize, onTextSize, OPTION_GROUPS, readSettings, s
 
 const TAG = "[hud-overhaul]";
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "17";
+const BUILD = "18";
 const COMPONENT = "hud-overhaul-rows";
 const IN_SLOT = "hud-overhaul-in-slot"; // on the top bar while its pills are in the slot
 const TWO = "hud-overhaul-two-rows"; // on the top bar while it has two rows
@@ -94,6 +94,7 @@ const ORDER = [
 	"hud-overhaul-religion",
 	"hud-overhaul-citystates",
 	"hud-overhaul-leaders",
+	"hud-overhaul-wars",
 	VICTORIES,
 ];
 
