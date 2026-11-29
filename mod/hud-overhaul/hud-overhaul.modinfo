@@ -76,6 +76,9 @@
 					<Item>ui/hud-overhaul-greatworks.js</Item>
 					<!-- Religion's share of the world, in the top bar, and its option. -->
 					<Item>ui/hud-overhaul-religion.js</Item>
+					<!-- City-states and independents you have met, in the top bar, and its
+					     option. -->
+					<Item>ui/hud-overhaul-citystates.js</Item>
 					<!-- Your place in each victory, in the top bar, and its option. -->
 					<Item>ui/hud-overhaul-victories.js</Item>
 					<!-- The top bar's pills on two rows, in a fixed order. After the

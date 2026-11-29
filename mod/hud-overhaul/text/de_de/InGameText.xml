@@ -305,12 +305,6 @@
 		<Replace Tag="LOC_HUD_OVERHAUL_TIP_N_MISSIONARY" Language="de_DE">
 			<Text>{1_Count} {1_Count : plural 1?Missionar;other?Missionare;}</Text>
 		</Replace>
-		<Replace Tag="LOC_HUD_OVERHAUL_TIP_NAVAL" Language="de_DE">
-			<Text>See</Text>
-		</Replace>
-		<Replace Tag="LOC_HUD_OVERHAUL_TIP_AIR" Language="de_DE">
-			<Text>Luft</Text>
-		</Replace>
 		<Replace Tag="LOC_HUD_OVERHAUL_TIP_COMBAT_STRENGTH" Language="de_DE">
 			<Text>Kampfstärke {1_Strength}</Text>
 		</Replace>
@@ -524,9 +518,6 @@
 		<Replace Tag="LOC_HUD_OVERHAUL_TIP_YOURS_FOLLOWING" Language="de_DE">
 			<Text>{1_Following}/{2_Total} Eure</Text>
 		</Replace>
-		<Replace Tag="LOC_HUD_OVERHAUL_TIP_HOLY_CITY" Language="de_DE">
-			<Text>Heilige Stadt</Text>
-		</Replace>
 		<Replace Tag="LOC_HUD_OVERHAUL_TIP_WORLD_SETTLEMENTS" Language="de_DE">
 			<Text>Siedlungen der Welt</Text>
 		</Replace>
@@ -541,6 +532,33 @@
 		</Replace>
 		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RELIGION_DESCRIPTION" Language="de_DE">
 			<Text>Der Anteil der Siedlungen der Welt, die Eurer Religion folgen, mit Euren Glaubenssätzen, der Religion der städtischen und ländlichen Bevölkerung jeder Siedlung und dem Anteil jeder Religion in der Kurzinfo.</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_CITYSTATES_DESCRIPTION" Language="de_DE">
+			<Text>Wie vielen Stadtstaaten Ihr Suzerän seid, mit Euren Stadtstaaten und ihrem Bonus, den Unabhängigen, mit denen Ihr Euch anfreundet, und wie schnell, den anderen Stadtstaaten und ihrem Suzerän und den Unabhängigen, denen Ihr begegnet seid, in der Kurzinfo, jeweils mit ihrem Verhältnis zu Euch und markiert, wenn sie in Fernen Ländern liegen.</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_SUZERAIN_OF" Language="de_DE">
+			<Text>Suzerän von {1_Count}</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_BEFRIENDING" Language="de_DE">
+			<Text>Anfreunden: {1_Count}</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_BEFRIEND_PROGRESS" Language="de_DE">
+			<Text>{1_Progress}/{2_Required} · {3_PerTurn} pro Runde</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_NOT_FOUND" Language="de_DE">
+			<Text>Noch nicht gefunden</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_YOUR_CITY_STATES" Language="de_DE">
+			<Text>Eure Stadtstaaten</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_OTHER_CITY_STATES" Language="de_DE">
+			<Text>Andere Stadtstaaten</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_NO_INDEPENDENTS" Language="de_DE">
+			<Text>Ihr seid noch keinen Unabhängigen begegnet.</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_CITY_STATE_CLICK" Language="de_DE">
+			<Text>Klickt auf einen, um seinen Diplomatiebildschirm zu öffnen.</Text>
 		</Replace>
 		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RESOURCES_DESCRIPTION" Language="de_DE">
 			<Text>Wie viele Reichs-, Stadt- und Bonusressourcen Ihr besitzt, mit jeder einzelnen, wo sie zugewiesen ist und was sie bewirkt, in der Kurzinfo.</Text>

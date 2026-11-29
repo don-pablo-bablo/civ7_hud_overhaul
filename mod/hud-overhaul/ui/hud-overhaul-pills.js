@@ -22,7 +22,7 @@
 // moves into the bar's mods' slot, are drawn as pills too, tinted from their
 // own text colours, with their own icons at 20px rather than 36px.
 
-import { onTextSize, setStyle, textOffset } from "./hud-overhaul-settings.js";
+import { enabled, onTextSize, setStyle, textOffset } from "./hud-overhaul-settings.js";
 import { FULL } from "./hud-overhaul-edition.js";
 
 const rem = (px) => `${(px / 18).toFixed(4)}rem`;
@@ -48,6 +48,7 @@ export const PILLS = [
 	["hud-overhaul-resources-entry", "120, 150, 110"],
 	["hud-overhaul-greatworks-entry", "150, 110, 170"],
 	["hud-overhaul-religion-entry", "200, 185, 140"],
+	["hud-overhaul-citystates-entry", "60, 160, 190"],
 	["hud-overhaul-units-entry", "225, 195, 150"],
 ];
 
@@ -133,16 +134,48 @@ export function render(fixture) {
 
 const TAG = "[hud-overhaul]";
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "21";
+const BUILD = "23";
 
 function apply() {
 	setStyle("hud-overhaul-pills", styles(textOffset()));
+}
+
+// The game's yield pills read their per-turn value with parseInt
+// (yield-bar-entry in base-standard/ui/diplo-ribbon/panel-yield-banner.js),
+// so +26.9 shows as +26 while the tooltips round it to +27. Each pill's value
+// is rounded instead, while the mod is on. The stored amount, such as the
+// influence balance, stays as the game has it: the game counts only whole
+// points of it. The game defines the pills after this script loads, so it
+// tries again every half second until they are defined, for a minute at
+// most.
+function roundValues(tries = 120) {
+	const entry = Controls.getDefinition?.("yield-bar-entry")?.createInstance?.prototype;
+	if (!entry?.onAttributeChanged) {
+		if (tries > 0) setTimeout(() => roundValues(tries - 1), 500);
+		else console.error(`${TAG} pills: yield-bar-entry not found, values not rounded`);
+		return;
+	}
+	const original = entry.onAttributeChanged;
+	entry.onAttributeChanged = function (name, oldValue, newValue) {
+		original.call(this, name, oldValue, newValue);
+		if (name != "data-value" || !enabled()) return;
+		const value = Math.round(parseFloat(newValue));
+		if (isNaN(value) || value == this.value) return;
+		this.value = value;
+		this.updateValueText();
+	};
+	// Pills already drawn round now; later ones as they get their values.
+	for (const pill of document.querySelectorAll("yield-bar-entry[data-value]")) {
+		const component = pill._component;
+		if (component instanceof Object && "value" in component) entry.onAttributeChanged.call(component, "data-value", null, pill.dataset.value);
+	}
 }
 
 if (typeof engine !== "undefined") {
 	try {
 		apply();
 		onTextSize(apply);
+		roundValues();
 		console.error(`${TAG} pills loaded, civ7lab:build pills ${BUILD}`);
 	} catch (error) {
 		console.error(`${TAG} pills: ${error}`);

@@ -32,6 +32,7 @@ html.${OFF} hud-overhaul-victories,
 html.${OFF} hud-overhaul-resources,
 html.${OFF} hud-overhaul-greatworks,
 html.${OFF} hud-overhaul-religion,
+html.${OFF} hud-overhaul-citystates,
 html.${OFF} hud-overhaul-units,
 html.${OFF} .hud-overhaul-settlement-count,
 html.${OFF} .hud-overhaul-settlement-pop,
@@ -124,7 +125,7 @@ function addGroupNotes() {
 // rows: the celebration in the
 // game's happiness pill, then this mod's pills from food and production to
 // the victories. The scripts load in another order, the units last.
-const TOP_BAR_ORDER = ["rows", "celebration", "yields", "settlements", "units", "happiness", "trade", "resources", "treasure", "greatworks", "religion", "victories"];
+const TOP_BAR_ORDER = ["rows", "celebration", "yields", "settlements", "units", "happiness", "trade", "resources", "treasure", "greatworks", "religion", "citystates", "victories"];
 
 // What addOptions has been given, added together when the options load.
 const pending = [];

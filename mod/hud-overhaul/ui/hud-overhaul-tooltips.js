@@ -16,6 +16,10 @@
 // - Great works: where each is displayed and what it yields.
 // - Religion: your beliefs, the religion of each settlement's urban and
 //   rural people, and each religion's share of the world.
+// - City-states: the city-states you are suzerain of with their bonus, the
+//   independents you are befriending, how fast and who leads, the other city-states
+//   with their suzerain, and the other independents you have met, each
+//   marked when in Distant Lands.
 //
 // The game's tooltips take only text, but an element with
 // data-tooltip-component gets that component as its tooltip
@@ -47,6 +51,7 @@
 // below the mod root. Log and bail, never throw.
 
 import { ContextManager } from "../../core/ui/context-manager/context-manager.js";
+import { RaiseDiplomacyEvent } from "../../base-standard/ui/diplomacy/diplomacy-events.js";
 import { ModdingRegistry } from "../../core/ui/modding-registry-handler/modding-registry-handler.js";
 import { enabled, onSize, onTextSize, partOn, setStyle, size, textOffset } from "./hud-overhaul-settings.js";
 import { celebration } from "./hud-overhaul-celebration.js";
@@ -54,6 +59,7 @@ import { COMMERCE_TABS, openCommerce } from "./hud-overhaul-commerce.js";
 import { greatWorks, ICON as GREAT_WORKS, LEAD as GREAT_WORKS_ICON, openGreatWorks, WORK_YIELDS } from "./hud-overhaul-greatworks.js";
 import { CLASSES as RESOURCE_CLASSES, holdings, ICON as RESOURCES } from "./hud-overhaul-resources.js";
 import { openReligion, religion, ICON as RELIGION } from "./hud-overhaul-religion.js";
+import { cityStates, ICON as CITY_STATES, SYMBOL as CITY_STATE_SYMBOL } from "./hud-overhaul-citystates.js";
 import { ICON as TRADE, merchants, partners, tradeRoutes } from "./hud-overhaul-trade.js";
 import { convoyAge, convoys, ICON as TREASURE, idleTreasure } from "./hud-overhaul-treasure.js";
 import { CITY_COLOUR, cityLimit, happinessRoom, LIMIT_COLOUR, TOWN_COLOUR } from "./hud-overhaul-settlements.js";
@@ -64,7 +70,7 @@ import { ICON as VICTORIES, ordinal, standings, victoryClasses } from "./hud-ove
 
 const TAG = "[hud-overhaul]";
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "112";
+const BUILD = "119";
 const COMPONENT = "hud-overhaul-tooltips";
 const PINNED = "hud-overhaul-tip-pinned";
 const QUIET = "hud-overhaul-tip-quiet"; // on <html> while one is locked and the mouse is on the top bar
@@ -141,6 +147,12 @@ ${COMPONENT} { display: none; }
 .hud-overhaul-tip-value { display: flex; flex-direction: row; align-items: center; margin-left: ${rem(12)}; }
 .hud-overhaul-tip-bar { height: ${rem(3)}; border-radius: ${rem(2)}; margin: ${rem(1)} 0 ${rem(2)} ${rem(26)}; }
 .hud-overhaul-tip-negative { color: #e0715f; }
+.hud-overhaul-tip-positive { color: #8fc27a; }
+/* A city-state's row: its name whole and its value on the right, then a
+   line under it lined up with the name. */
+.hud-overhaul-tip-cs .hud-overhaul-tip-name { flex: 1 0 auto; white-space: nowrap; }
+.hud-overhaul-tip-cs .hud-overhaul-tip-value { white-space: nowrap; }
+.hud-overhaul-tip-cs-under { display: flex; flex-direction: row; margin: ${rem(-3)} 0 ${rem(2)} ${rem(CS_INDENT - 5)}; }
 .hud-overhaul-tip-place { width: ${rem(26)}; color: #a8936a; }
 .hud-overhaul-tip-you { color: #f2d48a; }
 .hud-overhaul-tip-track { height: ${rem(3)}; border-radius: ${rem(2)}; margin: ${rem(1)} 0 ${rem(2)} ${rem(26)}; width: 85%; background-color: rgba(255, 255, 255, 0.08); }
@@ -1309,7 +1321,7 @@ function religionPanel(detailed) {
 		if (settlement.holy) {
 			const name = line.querySelector(".hud-overhaul-tip-name");
 			name.classList.add("hud-overhaul-tip-line");
-			name.append(div("hud-overhaul-tip-holy", Locale.compose("LOC_HUD_OVERHAUL_TIP_HOLY_CITY")));
+			name.append(div("hud-overhaul-tip-holy", Locale.compose("LOC_UI_CITY_BANNER_HOLY_CITY")));
 		}
 		// Its religion's icon after its own, or a gap as wide, so the names
 		// line up.
@@ -1337,6 +1349,175 @@ function religionPanel(detailed) {
 	}
 	shareRow(null, Locale.compose("LOC_DIPLOMACY_INFO_NO_RELIGION"), "", world.none);
 	return box;
+}
+
+// The befriend action's icon, as the diplomacy screen shows it.
+const BEFRIEND_ICON = "blp:dipaction_befriend";
+
+// Where a city-state's name starts: its 26px icon and the name's 6px gap.
+// The lines under it start there too.
+const CS_INDENT = 32;
+
+// One independent or city-state on two lines. The first has its type's
+// icon, its name, which never wraps, and on the right `value`: an element
+// or text, such as the bonus you chose or the turns left. The second, in
+// small grey text under the name, has how it stands with you, green when
+// friendly and red when hostile, whether it is in Distant Lands or your
+// Homelands, as the plot tooltip names them, and the trade routes you run to it, which some civilizations'
+// bonuses count. One you have not seen is dimmed. Locked, a click opens its
+// diplomacy screen, as the game's list of independents and city-states
+// does, and moves the map to it once you have seen it.
+function cityStateRow(box, entry, value = "", negative = false, detailed = false) {
+	let host = box;
+	if (detailed) {
+		host = div("");
+		box.append(host);
+		clickable(host, () => {
+			closePinned();
+			window.dispatchEvent(new RaiseDiplomacyEvent(entry.id));
+			if (entry.location) Camera.lookAtPlot(entry.location);
+		});
+	}
+	row(host, entry.type?.icon, entry.name, "", value, null, negative);
+	const line = host.lastChild;
+	// The type's icon at the trade tooltip's size for city-states.
+	portraitSize(line);
+	line.classList.add("hud-overhaul-tip-cs");
+	if (!entry.location) line.classList.add("hud-overhaul-tip-idle");
+	const tags = div("hud-overhaul-tip-cs-under font-body text-2xs");
+	const relation = entry.relationship;
+	if (relation) tags.append(div(`hud-overhaul-tip-tag${relation.tone == "bad" ? " hud-overhaul-tip-negative" : relation.tone == "good" ? " hud-overhaul-tip-positive" : ""}`, relation.name));
+	if (entry.location) tags.append(div("hud-overhaul-tip-tag", Locale.compose(entry.distant ? "LOC_PLOT_TOOLTIP_HEMISPHERE_WEST" : "LOC_PLOT_TOOLTIP_HEMISPHERE_EAST")));
+	if (entry.tradeRoutes) {
+		const routes = div("hud-overhaul-tip-line hud-overhaul-tip-tag");
+		routes.append(icon(UI.getIconURL("TRADE_ROUTE"), 14), div("", String(entry.tradeRoutes)));
+		tags.append(routes);
+	}
+	if (!entry.location) tags.classList.add("hud-overhaul-tip-idle");
+	if (tags.childNodes.length) host.append(tags);
+	return host;
+}
+
+// A city-state's suzerain on the right of its row: their portrait, near
+// the trade tooltip's size for leaders, and name; the game's "No Suzerain"
+// for none. The portrait hangs over the row's padding so the row keeps its
+// height.
+function suzerainValue(entry) {
+	if (!entry.suzerain) return Locale.compose("LOC_DIPLOMACY_NO_SUZERAIN");
+	const el = div("hud-overhaul-tip-line");
+	if (entry.suzerainIcon) {
+		const portrait = icon(entry.suzerainIcon, 24, 4);
+		portrait.style.margin = `${rem(-3)} ${rem(4)} ${rem(-3)} 0`;
+		el.append(portrait);
+	}
+	el.append(div("", entry.suzerain));
+	return el;
+}
+
+// A section of entries, all of them when locked and the first few when
+// hovered. Locked, its heading closes and opens it, as other groups do.
+function cityStateSection(box, key, title, list, draw, detailed) {
+	if (!list.length) return;
+	if (!group(box, `citystates-${key}`, `${title} (${list.length})`, null, detailed, list.length)) return;
+	for (const [i, entry] of (detailed ? list : list.slice(0, MAX_ROWS)).entries()) {
+		if (detailed && i) rule(box);
+		draw(entry);
+	}
+	if (!detailed) more(box, list.length - MAX_ROWS);
+}
+
+// Hovered, your city-states and the independents you are befriending,
+// nearest your capital first, and how many other city-states and
+// independents you have met; locked, every one, with each city-state's
+// bonus, each befriend action on the independents, and a click to open its
+// diplomacy screen.
+function cityStatesPanel(detailed) {
+	const player = Players.get(GameContext.localObserverID);
+	const box = div(`hud-overhaul-tip ${WIDE}`);
+	if (!player?.Diplomacy) return box;
+	const { mine, befriending, others, independents, influence } = cityStates(player);
+	const influenceIcon = UI.getIconURL("YIELD_DIPLOMACY", "YIELD");
+	head(
+		box,
+		Locale.compose("LOC_DIPLOMACY_ACTIONS_INDEPENDENTS_AND_CITY_STATES"),
+		chips(
+			chip(CITY_STATE_SYMBOL, Locale.compose("LOC_HUD_OVERHAUL_TIP_SUZERAIN_OF", mine.length)),
+			chip(BEFRIEND_ICON, Locale.compose("LOC_HUD_OVERHAUL_TIP_BEFRIENDING", befriending.length)),
+			chip(influenceIcon, `${influence.balance} (${signed(Math.round(influence.perTurn))})`),
+		),
+	);
+	if (!(mine.length + befriending.length + others.length + independents.length)) {
+		message(box, Locale.compose("LOC_HUD_OVERHAUL_TIP_NO_INDEPENDENTS"));
+		return box;
+	}
+	cityStateSection(box, "mine", Locale.compose("LOC_HUD_OVERHAUL_TIP_YOUR_CITY_STATES"), mine, (entry) => {
+		const host = cityStateRow(box, entry, entry.bonus?.name ?? "", false, detailed);
+		if (!detailed || !entry.bonus) return;
+		// The game's own text, with its icons.
+		const effect = div("hud-overhaul-tip-effect font-body text-2xs");
+		effect.innerHTML = entry.bonus.text;
+		effect.style.marginLeft = rem(CS_INDENT);
+		host.append(effect);
+	}, detailed);
+	// Turns left on yours, red while someone else is ahead.
+	cityStateSection(box, "befriending", Locale.compose("LOC_PEDIA_CONCEPTS_PAGE_DIPLO_2_TITLE"), befriending, (entry) => {
+		const yours = entry.actions.find((action) => action.you);
+		const behind = !entry.actions[0].you;
+		const host = cityStateRow(box, entry, Locale.compose("LOC_NARRATIVE_TURN_TIMER", yours.turns), behind, detailed);
+		befriendProgress(host, yours, behind);
+		if (detailed || behind) befriendLines(host, entry.actions.filter((action) => !action.you), detailed);
+	}, detailed);
+	// The rest, those you have met but never seen last, on their own.
+	const seen = (entry) => !!entry.location;
+	const rest = [
+		["others", "LOC_HUD_OVERHAUL_TIP_OTHER_CITY_STATES", others.filter(seen)],
+		["independents", "LOC_ADVICE_ANTIQUITY_MILITARY_INDEPENDENT_POWERS_TITLE", independents.filter(seen)],
+		["unseen", "LOC_HUD_OVERHAUL_TIP_NOT_FOUND", [...others, ...independents].filter((entry) => !seen(entry))],
+	].filter(([, , list]) => list.length);
+	// Hovered, only how many there are of each, which keeps it on a
+	// 1080p screen on a huge map; locking it lists them.
+	if (!detailed) {
+		if (mine.length || befriending.length) rule(box);
+		for (const [, title, list] of rest) row(box, null, Locale.compose(title), "", String(list.length), null);
+		return box;
+	}
+	// A city-state's suzerain; who is befriending an independent under it.
+	const other = (entry) => {
+		if (!entry.isIndependent) return void cityStateRow(box, entry, suzerainValue(entry), false, detailed);
+		const host = cityStateRow(box, entry, "", false, detailed);
+		befriendLines(host, entry.actions, detailed);
+	};
+	for (const [key, title, list] of rest) cityStateSection(box, key, Locale.compose(title), list, other, detailed);
+	message(box, Locale.compose("LOC_HUD_OVERHAUL_TIP_CITY_STATE_CLICK"));
+	return box;
+}
+
+// A befriend action's progress: "38/60 · +2 per turn", over a track filled
+// by it, red while someone else is ahead.
+function befriendProgress(box, action, behind) {
+	const el = div("hud-overhaul-tip-row font-body text-2xs");
+	el.append(div("hud-overhaul-tip-name hud-overhaul-tip-tag", Locale.compose("LOC_HUD_OVERHAUL_TIP_BEFRIEND_PROGRESS", action.progress, action.required, signed(action.perTurn))));
+	el.style.marginLeft = rem(CS_INDENT - 6);
+	const track = div("hud-overhaul-tip-track");
+	track.style.marginLeft = rem(CS_INDENT);
+	const fill = div("hud-overhaul-tip-fill");
+	fill.style.width = `${action.required ? Math.min(100, (action.progress / action.required) * 100) : 0}%`;
+	fill.style.backgroundColor = behind ? `rgb(${NEGATIVE})` : "rgba(200, 185, 140, 0.8)";
+	track.append(fill);
+	box.append(el, track);
+}
+
+// The other leaders befriending an independent under its row, each with
+// their progress and turns left: all of them when locked, the leading one
+// when hovered.
+function befriendLines(box, actions, detailed) {
+	for (const action of detailed ? actions : actions.slice(0, 1)) {
+		const el = div("hud-overhaul-tip-row font-body text-2xs");
+		el.append(icon(BEFRIEND_ICON, 14), div("hud-overhaul-tip-name hud-overhaul-tip-tag", action.name));
+		el.append(div("hud-overhaul-tip-value hud-overhaul-tip-tag", `${action.progress}/${action.required} · ${Locale.compose("LOC_NARRATIVE_TURN_TIMER", action.turns)}`));
+		el.style.marginLeft = rem(CS_INDENT);
+		box.append(el);
+	}
 }
 
 // Resources per line in the hovered tooltip.
@@ -1572,8 +1753,8 @@ const OPEN_SLOTS = "#cea92f";
 // The game's land, sea and air domains, each a heading of its own.
 const DOMAINS = [
 	["DOMAIN_LAND", "LOC_COMMERCE_TRADE_DOMAIN_LAND"],
-	["DOMAIN_SEA", "LOC_HUD_OVERHAUL_TIP_NAVAL"],
-	["DOMAIN_AIR", "LOC_HUD_OVERHAUL_TIP_AIR"],
+	["DOMAIN_SEA", "LOC_TAG_UNIT_CLASS_NAVAL"],
+	["DOMAIN_AIR", "LOC_TAG_UNIT_CLASS_AIRCRAFT"],
 ];
 
 function unitsPanel(detailed) {
@@ -1629,6 +1810,7 @@ const PANELS = [
 	[TRADE, "hud-overhaul-tip-trade", tradePanel, commerce(COMMERCE_TABS.trade)],
 	[GREAT_WORKS, "hud-overhaul-tip-greatworks", greatWorksPanel, openGreatWorks],
 	[RELIGION, "hud-overhaul-tip-religion", religionPanel, openReligion],
+	[CITY_STATES, "hud-overhaul-tip-citystates", cityStatesPanel, null],
 	[UNITS, "hud-overhaul-tip-units", unitsPanel, null],
 ];
 

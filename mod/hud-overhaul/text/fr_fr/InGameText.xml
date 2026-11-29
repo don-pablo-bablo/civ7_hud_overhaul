@@ -305,12 +305,6 @@
 		<Replace Tag="LOC_HUD_OVERHAUL_TIP_N_MISSIONARY" Language="fr_FR">
 			<Text>{1_Count} {1_Count : plural 1?missionnaire;other?missionnaires;}</Text>
 		</Replace>
-		<Replace Tag="LOC_HUD_OVERHAUL_TIP_NAVAL" Language="fr_FR">
-			<Text>Navales</Text>
-		</Replace>
-		<Replace Tag="LOC_HUD_OVERHAUL_TIP_AIR" Language="fr_FR">
-			<Text>Aériennes</Text>
-		</Replace>
 		<Replace Tag="LOC_HUD_OVERHAUL_TIP_COMBAT_STRENGTH" Language="fr_FR">
 			<Text>Puissance de combat {1_Strength}</Text>
 		</Replace>
@@ -524,9 +518,6 @@
 		<Replace Tag="LOC_HUD_OVERHAUL_TIP_YOURS_FOLLOWING" Language="fr_FR">
 			<Text>{1_Following}/{2_Total} à vous</Text>
 		</Replace>
-		<Replace Tag="LOC_HUD_OVERHAUL_TIP_HOLY_CITY" Language="fr_FR">
-			<Text>Ville sainte</Text>
-		</Replace>
 		<Replace Tag="LOC_HUD_OVERHAUL_TIP_WORLD_SETTLEMENTS" Language="fr_FR">
 			<Text>Colonies du monde</Text>
 		</Replace>
@@ -541,6 +532,33 @@
 		</Replace>
 		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RELIGION_DESCRIPTION" Language="fr_FR">
 			<Text>La part des colonies du monde qui suivent votre religion, avec vos croyances, la religion de la population urbaine et rurale de chaque colonie, et la part de chaque religion dans l'infobulle.</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_CITYSTATES_DESCRIPTION" Language="fr_FR">
+			<Text>Le nombre de cités-États dont vous êtes suzerain, avec vos cités-États et leur bonus, les puissances indépendantes dont vous gagnez l'amitié et à quel rythme, les autres cités-États et leur suzerain, et les puissances indépendantes rencontrées dans l'infobulle, chacune avec sa relation envers vous et marquée si elle se trouve dans les Contrées lointaines.</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_SUZERAIN_OF" Language="fr_FR">
+			<Text>Suzerain de {1_Count}</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_BEFRIENDING" Language="fr_FR">
+			<Text>Amitié en cours : {1_Count}</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_BEFRIEND_PROGRESS" Language="fr_FR">
+			<Text>{1_Progress}/{2_Required} · {3_PerTurn} par tour</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_NOT_FOUND" Language="fr_FR">
+			<Text>Pas encore trouvées</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_YOUR_CITY_STATES" Language="fr_FR">
+			<Text>Vos cités-États</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_OTHER_CITY_STATES" Language="fr_FR">
+			<Text>Autres cités-États</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_NO_INDEPENDENTS" Language="fr_FR">
+			<Text>Vous n'avez encore rencontré aucune puissance indépendante.</Text>
+		</Replace>
+		<Replace Tag="LOC_HUD_OVERHAUL_TIP_CITY_STATE_CLICK" Language="fr_FR">
+			<Text>Cliquez sur l'une d'elles pour ouvrir son écran de diplomatie.</Text>
 		</Replace>
 		<Replace Tag="LOC_HUD_OVERHAUL_OPTION_RESOURCES_DESCRIPTION" Language="fr_FR">
 			<Text>Le nombre de ressources d'empire, de ville et bonus que vous possédez, avec chacune, où elle est attribuée et ce qu'elle fait dans l'infobulle.</Text>
