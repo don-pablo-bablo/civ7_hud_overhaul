@@ -1,4 +1,4 @@
-The top bar from Pablo's HUD Overhaul on its own: more pills, and a compact and a detailed tooltip on each. It adds them to whatever top bar you have, the game's own or another mod's, and leaves the rest of the screen alone.
+This is the top bar from Pablo's HUD Overhaul on its own. It adds pills to whatever top bar you have, each with a detailed tooltip, and leaves the rest of the screen alone.
 
 [h2]More pills[/h2]
 
@@ -22,13 +22,11 @@ It adds these to the game's gold, science, culture, happiness, influence and set
 [*]Victory standings
 [/list]
 
-The pills sit on two rows, or on one row if you choose. On a small screen, with large text or with a bigger top bar, any that do not fit go on another row; turn off the ones you need least to keep them on fewer. Religion and treasure convoys show only when they apply.
+The pills sit on one row or two. Any that do not fit wrap to another row. Religion and treasure convoys show only when they apply.
 
 [h2]Tooltips[/h2]
 
-Hover a pill for its compact tooltip: where a yield comes from, settlement by settlement, with the treasury, current research or next celebration. Each settlement has an icon for a capital, city or town.
-
-Click the pill, or press the tooltip inspect key, K by default, for its detailed tooltip, and again to close it. It breaks each settlement's yield down by source, specialists and upkeep included, with a bar for its share, red for a loss. In a detailed tooltip, click:
+Hover a pill to see where its number comes from, settlement by settlement. Click it, or press K, to see every source in its detailed tooltip. In a detailed tooltip, click:
 
 [list]
 [*][b]the title and values[/b] to open the screen the pill used to open, such as the yields report;
@@ -38,32 +36,21 @@ Click the pill, or press the tooltip inspect key, K by default, for its detailed
 [*][b]a group's heading[/b], such as Cities or a victory, to close or open it.
 [/list]
 
-Sources the game gives no name, or a name with no text, add up to one Other line, under a settlement or the empire.
-
-While a detailed tooltip is open, the other pills show no tooltip on hover, so nothing pops up behind it. Click another pill to open its detailed tooltip instead.
-
 [h2]Options[/h2]
 
-In Options > Add-ons: the top bar's size and the tooltips' size, from 75% to 150%; one or two rows; and each added pill on or off.
+Options > Add-ons has the sizes, one or two rows, and a switch for each pill.
 
 [h2]With Pablo's HUD Overhaul[/h2]
 
-This mod does nothing while Pablo's HUD Overhaul is on, which has all of it. Each keeps its own settings.
+Pablo's HUD Overhaul includes everything in this mod. With both on, only HUD Overhaul runs.
 
 [h2]Compatibility[/h2]
 
-It has been played with all of these enabled at once:
-
-[list]
-[*][b]Chronicles & Myths[/b]: its Legacy, Glory and Mythic pills sit after these, drawn as pills of their own colours.
-[*][b]Map Trix[/b]: its option for coloured top bar entries gives way to these pills.
-[*][b]No Gradients[/b]: it still removes the screen's vignette, and the pills sit on its top bar.
-[*][b]Readable Happiness Icons[/b]: its icons for each happiness level show in the happiness levels pill and its tooltip.
-[/list]
+It works with Chronicles & Myths, Map Trix, No Gradients and Readable Happiness Icons.
 
 [h2]Languages[/h2]
 
-English, French, German, Italian, Polish, Portuguese (Brazil) and Spanish. The translations started as machine translation, with the game's own words for its terms, and may read oddly in places. Post corrections in the comments or on GitHub. In the game's other languages, the mod's own text shows in English.
+English, with machine translations to French, German, Italian, Polish, Portuguese (Brazil) and Spanish. Post corrections as a comment here or on GitHub as a new issue.
 
 [h2]Saves[/h2]
 
