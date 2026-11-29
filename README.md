@@ -1,16 +1,8 @@
 # Pablo's HUD Overhaul
 
-HUD Overhaul makes the main screen's panels smaller and sets them flush
-with the screen's edges, as in Civilization VI. The top bar gets pills for
-food, production, your units, happiness levels, trade routes, resources,
-treasure convoys, great works, religion, city-states, relationships, wars
-and victory standings. Hover a pill for a summary of where its number
-comes from, or click it for each settlement's figures by source. Each part
-follows the game's text size and UI scaling, and can be resized or given
-back to the game.
-
-It aims to work alongside other UI mods: see [Compatibility](#compatibility)
-for the ones tested with it.
+HUD Overhaul makes the main screen's panels smaller and sets them flush with
+the edges, as in Civilization VI. It adds pills to the top bar, each with a
+detailed tooltip.
 
 For the pills and tooltips without the rest, see
 [Pablo's Top Bar and Tooltips](#pablos-top-bar-and-tooltips).
@@ -57,11 +49,9 @@ science, culture, happiness, influence and settlements:
 - Wars
 - Victory standings
 
-The pills sit on two rows, with room between them, or on one row if you
-choose. On a small screen, with large text or with a bigger top bar, any
-that do not fit go on another row; turn off the ones you need least to keep
-them on fewer. Religion and treasure convoys show only
-when they apply. [Tooltips](#tooltips) has what each one shows.
+The pills sit on one row or two. Any that do not fit wrap to another row.
+Religion and treasure convoys show only when they apply. [Tooltips](#tooltips)
+has what each one shows.
 
 ### Dock and Journal on a panel
 
@@ -86,20 +76,16 @@ dock's research and civic rings, or both.
 The leader ribbon moves into the top right corner, as in Civ VI, smaller and
 with no gaps between leaders. Your own leader stays in the corner, and each
 leader you meet lines up to the left. Each leader's yields sit straight
-under the portrait, with their civ's symbol below. The symbol always shows.
-You choose when the yields show, and how many leaders show at once.
+under the portrait, with their civ's symbol below. You choose when the yields show, and how many leaders show at once.
 
 It adds rows for combat strength, religion with its share of the world, and
 in the Modern Age ideology. War support is a larger badge on the portrait's
 corner.
 
-Combat strength uses the formula from
+Combat strength is worked out with the same formula as
 [Drongo's Leader Ribbons](https://steamcommunity.com/sharedfiles/filedetails/?id=3734152860),
-with thanks to its author, Drongo from One More Turn, so both mods show the
-same value. Each unit that can attack counts 4^(S/17), where S is its best
-strength, so a unit 17 points stronger counts four times as much. This
-gives strong units more weight than adding the strengths up would, as in
-combat a few strong units can beat many weak ones.
+so both mods show the same value. Each unit that can
+attack counts 4^(S/17), where S is its best strength.
 
 ## Minimap and turn dial
 
@@ -128,14 +114,9 @@ on its own. Some themes look best at a lower opacity. See [Options](#options).
 
 ## Tooltips
 
-Hover a pill for its compact tooltip: where a yield comes from, settlement
-by settlement, with the treasury, current research or next celebration.
-Each settlement has an icon for a capital, city or town.
-
-Click the pill, or press the tooltip inspect key, K by default, for its
-detailed tooltip, and again to close it. It breaks each settlement's yield
-down by source, specialists and upkeep included, with a bar for its share,
-red for a loss. In a detailed tooltip, click:
+Hover a pill to see where its number comes from, settlement by settlement.
+Click it, or press K, to see every source in its detailed tooltip. In a
+detailed tooltip, click:
 
 - **the title and values** to open the screen the pill used to open, such
   as the yields report;
@@ -144,13 +125,6 @@ red for a loss. In a detailed tooltip, click:
 - **a victory's leaders** to open its tab on the victories screen;
 - **a unit** to select it and move the camera to it;
 - **a group's heading**, such as Cities or a victory, to close or open it.
-
-Sources the game gives no name, or a name with no text, add up to one
-Other line, under a settlement or the empire.
-
-While a detailed tooltip is open, the other pills show no tooltip on hover,
-so nothing pops up behind it. Click another pill to open its detailed
-tooltip instead.
 
 Each detailed tooltip is below, in the top bar's order.
 
@@ -285,39 +259,25 @@ religion, and every religion's share of the world.
 ### City-states
 
 How many city-states you are suzerain of. The tooltip lists your
-city-states with the bonus you chose, and the independents you are
-befriending with your progress, its gain each turn and the turns left,
-in red when another leader is ahead. It counts the other city-states and
-independents you have met; the detailed tooltip lists them, with each
-city-state's suzerain, and those you have met but never seen on their own.
-Under each name is how it stands with you and whether it is in your
-Homelands or in Distant Lands, across Ocean from your capital, which
-bonuses such as Tonga's depend on. A city-state stands with you as its
-suzerain does. Each list starts with the nearest to your capital. In the
-detailed tooltip, a click on one opens its diplomacy screen.
+city-states and their bonuses, and the independents you are befriending,
+with your progress. Each one is marked Homelands or Distant Lands, which
+bonuses such as Tonga's depend on.
 
 ### Relationships
 
-How many of the leaders you have met stand with you at each level, from
-allied to hostile, each after the level's icon. The tooltip lists them
-under each level with the number behind it, which tells two Neutral leaders
-apart: one at -15 and one at +27. The detailed tooltip adds what made each
-number, as the diplomacy screen shows it one leader at a time, and a click
-on a leader opens their diplomacy screen.
+How many leaders stand with you at each level, from allied to hostile. The
+tooltip shows the number behind each relationship, and the detailed tooltip
+shows what made it.
 
 ### Wars
 
-How many leaders you are at war with. The tooltip draws each of your wars
-as the diplomacy screen does, with both leaders' portraits and the war
-support bar, then the wars between the leaders you have met. The detailed
-tooltip adds the city-states at war with you because the enemy is their
-suzerain, and a click on a war opens the enemy's diplomacy screen.
+How many leaders you are at war with. The tooltip shows each war with its
+war support, as the diplomacy screen does.
 
 ### Diplomacy panel
 
-A click on the city-states, relationships or wars pill opens a window with
-a tab for each, showing its detailed tooltip in two columns. A click on a
-leader or city-state there opens their diplomacy screen.
+Clicking the city-states, relationships or wars pill opens a larger window,
+with a tab for each of them.
 
 ### Victory standings
 
@@ -329,53 +289,27 @@ winning.
 
 ## Options
 
-All in **Options > Add-ons**, in three groups. Sizes and opacities show when
-you press Confirm, and other changes show at once.
+All in **Options > Add-ons**. Sizes and opacities apply when you press
+Confirm.
 
 - **Pablo's HUD Overhaul**:
-  - **Enable HUD Overhaul**: turn it off to see the game's own HUD, and on
-    again. Your other choices are kept.
-  - **Theme**: the colour of the top bar, the dock, the World
-    Tracker, the Journal and the leader ribbon's backing. Civ VII brown, the
-    game's own; Civ VI blue, with a navy top bar; charcoal; walnut;
-    verdigris; or black. Or a stronger colour with a thin trim under the top
-    bar: crimson, royal purple, jade, ocean, bronze, slate and copper,
-    forest, or ink and silver. Many of these look best at a lower opacity.
+  - **Enable HUD Overhaul**: turn it off to see the game's own HUD.
+  - **Theme**: the colour of the panels.
   - **Top bar opacity** and **Panel opacity**: how much of the map shows
-    through the top bar, and through the dock, the World Tracker and the
-    Journal. Each goes from fully clear to fully solid.
-- **Pablo's HUD Overhaul: Size and layout**: each part of the screen on or
-  off, and its size. Turn off a part to use the game's version instead, and
-  its other options hide. Sizes go from 75% to 150% of the mod's default, and
-  the map to 250%,
-  and each slider says what the base game's size is, such as 125% for the
-  turn dial.
-  - **Top bar size**: the pills, and the turn and date at the top right.
-  - **Detailed tooltips**, with **Tooltip size**: off, the pills show the
-    game's text tooltips.
-  - **Rings and World Tracker**, with the size of each. Off, the game's own
-    dock and Journal.
-    - **World Tracker**: where your research and civic show. Both, in the
-      World Tracker and in the research and civic rings at the top of the
-      dock; the World Tracker only, with the rings hidden; or the rings
-      only, with the World Tracker hidden.
-  - **Leader ribbon**, with its size. Off, the game's own ribbon, or
-    Drongo's.
-    - **Leader ribbon opacity**: how much of the map shows through its
-      backing.
-    - **Leader ribbon yields**: when each leader's yields show. On hover, as
-      in the base game; yours always and the others on hover, as in
-      Civilization VI; or always for everyone.
-    - **Leaders on the ribbon**: the most leaders shown at once. 8, as in the
-      base game; 12; or as many as fit. It never shows more than fit on
-      screen, and the arrows page through the rest.
-    - **With Drongo's Leader Ribbons**: only with that mod on. See
-      [Compatibility](#compatibility).
-  - **Minimap**, with the map's size, up to 250%, and a separate size for its
-    buttons and menus.
-  - **Turn dial and notifications**, with the size of each.
-- **Pablo's HUD Overhaul: Top bar**: **Top bar rows**, one or two, and each
-  of the added pills on or off. See [Two rows of pills](#two-rows-of-pills).
+    through.
+- **Pablo's HUD Overhaul: Size and layout**: a switch and a size for each
+  part. Turn a part off to use the game's version.
+  - **Top bar size**
+  - **Detailed tooltips**, with **Tooltip size**
+  - **Rings and World Tracker**, with **World Tracker**: show it, the dock's
+    research and civic rings, or both.
+  - **Leader ribbon**, with its opacity, **Leader ribbon yields** (when they
+    show), **Leaders on the ribbon** (8, 12 or as many as fit) and **With
+    Drongo's Leader Ribbons**.
+  - **Minimap**, up to 250%, with a size for its buttons and menus.
+  - **Turn dial and notifications**
+- **Pablo's HUD Overhaul: Top bar**: one or two rows, and each pill on or
+  off.
 
 ## Pablo's Top Bar and Tooltips
 
@@ -394,8 +328,8 @@ Its options, in **Options > Add-ons**:
 - **Pablo's Top Bar and Tooltips: Pills**: **Top bar rows**, one or two, and
   each of the added pills on or off.
 
-It does nothing while Pablo's HUD Overhaul is on, which has all of it. Its
-settings are its own, so switching between the two keeps each one's choices.
+Pablo's HUD Overhaul includes everything in this mod. With both on, only
+HUD Overhaul runs. Each keeps its own settings.
 
 It has been played with all of these enabled at once:
 
@@ -479,11 +413,8 @@ No changes needed:
 
 ## Languages
 
-English, French, German, Italian, Polish, Portuguese (Brazil) and Spanish.
-The translations started as machine translation, with the game's own words
-for its terms, and may read oddly in places. Corrections are
-welcome as an issue or a pull request. In the game's other languages, the
-mod's own text shows in English.
+English, with machine translations to French, German, Italian, Polish,
+Portuguese (Brazil) and Spanish. Post corrections on GitHub as a new issue.
 
 ## Saves
 

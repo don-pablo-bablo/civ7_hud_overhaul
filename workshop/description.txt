@@ -1,6 +1,4 @@
-HUD Overhaul makes the main screen's panels smaller and sets them flush with the screen's edges, as in Civilization VI. The top bar gets pills for food, production, your units, happiness levels, trade routes, resources, treasure convoys, great works, religion, city-states, relationships, wars and victory standings. Hover a pill for a summary of where its number comes from, or click it for each settlement's figures by source. Each part follows the game's text size and UI scaling, and can be resized or given back to the game.
-
-It aims to work alongside other UI mods: see Compatibility below for the ones tested with it. The screenshots show it before and after, and each detailed tooltip.
+HUD Overhaul makes the main screen's panels smaller and sets them flush with the edges, as in Civilization VI. It adds pills to the top bar, each with a detailed tooltip.
 
 [h2]Top bar, dock and Journal[/h2]
 
@@ -26,7 +24,7 @@ The top bar's text is smaller, and it adds these to the game's gold, science, cu
 [*]Victory standings
 [/list]
 
-The pills sit on two rows, with room between them, or on one row if you choose. On a small screen, with large text or with a bigger top bar, any that do not fit go on another row; turn off the ones you need least to keep them on fewer. Religion and treasure convoys show only when they apply. The README on [url=https://github.com/don-pablo-bablo/civ7_hud_overhaul]GitHub[/url] has what each one shows.
+The pills sit on one row or two. Any that do not fit wrap to another row. Religion and treasure convoys show only when they apply.
 
 [h3]Dock and Journal on a panel[/h3]
 
@@ -38,11 +36,11 @@ As in Civ VI, your current research and civic sit under the dock, with a progres
 
 [h2]Leader ribbon[/h2]
 
-The leader ribbon moves into the top right corner, as in Civ VI, smaller and with no gaps between leaders. Your own leader stays in the corner, and each leader you meet lines up to the left. Each leader's yields sit straight under the portrait, with their civ's symbol below. The symbol always shows. You choose when the yields show, and how many leaders show at once: 8 as in the base game, 12, or as many as fit.
+The leader ribbon moves into the top right corner, as in Civ VI, smaller and with no gaps between leaders. Your own leader stays in the corner, and each leader you meet lines up to the left. Each leader's yields sit straight under the portrait, with their civ's symbol below. You choose when the yields show, and how many leaders show at once: 8 as in the base game, 12, or as many as fit.
 
 It adds rows for combat strength, religion with its share of the world, and in the Modern Age ideology. War support is a larger badge on the portrait's corner.
 
-Combat strength uses the formula from [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3734152860]Drongo's Leader Ribbons[/url], with thanks to its author, Drongo from One More Turn, so both mods show the same value. Each unit that can attack counts 4^(S/17), where S is its best strength, so a unit 17 points stronger counts four times as much. This gives strong units more weight than adding the strengths up would, as in combat a few strong units can beat many weak ones.
+Combat strength is worked out with the same formula as [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3734152860]Drongo's Leader Ribbons[/url], so both mods show the same value.
 
 [h2]Minimap and turn dial[/h2]
 
@@ -54,13 +52,11 @@ The panels can take another colour in place of Civ VII brown, such as Civ VI blu
 
 [h2]Sizes and parts[/h2]
 
-Each part has its own size, from 75% to 150%: the top bar, the tooltips, the rings, the World Tracker and Journal, the leader ribbon, the minimap, the turn dial and the notifications. The map itself goes up to 250%, with a separate size for its buttons and menus. Each slider says what the base game's size is. Turn off a part, such as the leader ribbon or the minimap, to use the game's version instead.
+Each part has its own size, from 75% to 150%, and the minimap up to 250%. Turn off a part to use the game's version instead.
 
 [h2]Tooltips[/h2]
 
-Hover a pill for its compact tooltip: where a yield comes from, settlement by settlement, with the treasury, current research or next celebration. Each settlement has an icon for a capital, city or town.
-
-Click the pill, or press the tooltip inspect key, K by default, for its detailed tooltip, and again to close it. It breaks each settlement's yield down by source, specialists and upkeep included, with a bar for its share, red for a loss. In a detailed tooltip, click:
+Hover a pill to see where its number comes from, settlement by settlement. Click it, or press K, to see every source in its detailed tooltip. In a detailed tooltip, click:
 
 [list]
 [*][b]the title and values[/b] to open the screen the pill used to open, such as the yields report;
@@ -70,21 +66,13 @@ Click the pill, or press the tooltip inspect key, K by default, for its detailed
 [*][b]a group's heading[/b], such as Cities or a victory, to close or open it.
 [/list]
 
-Sources the game gives no name, or a name with no text, add up to one Other line, under a settlement or the empire.
-
-While a detailed tooltip is open, the other pills show no tooltip on hover, so nothing pops up behind it. Click another pill to open its detailed tooltip instead.
-
 [h2]Compatibility[/h2]
 
-HUD Overhaul changes the top bar, the dock, the leader ribbon, the minimap and the turn dial. Other mods that change the same parts can clash with it. It has been played with all of these enabled at once.
-
-Adjusted to work together: Drongo's Leader Ribbons, Map Trix, Ready or Not, No Gradients, Chronicles & Myths and My Cities Overview.
-
-No changes needed: Readable Happiness Icons, Demographics, Drongo's Wonder Screen, Detailed Map Tacks, REWIND: Replay Map History, City Hall, Pablo's Better Yield Tooltip, Leugi's Diplomacy Icon Tweaks, Friends and Rivals, Flag Corps, Resource Re-sorts, Resource Page Warehouse Indicator, Leonardfactory's Policy Yield Previews, MantisMaestro's Compact Production Chooser, Zatygold's Town Focus Info, Drongo's Syncretism Revealer, Discovery Lens, Concise Specialists Lens, More Lenses, Improved Archaeology Lens, Ends Movement Highlights, Orion's Bonus Icons+, Orion's Civilopedia+, Mattifus's Memento Editor and nasuellia-non-sticky-selection.
+It works with Drongo's Leader Ribbons, Map Trix, Ready or Not, No Gradients, Chronicles & Myths and My Cities Overview. It has also been tested with 25 other mods, listed on [url=https://github.com/don-pablo-bablo/civ7_hud_overhaul#compatibility]GitHub[/url].
 
 [h2]Languages[/h2]
 
-English, French, German, Italian, Polish, Portuguese (Brazil) and Spanish. The translations started as machine translation, with the game's own words for its terms, and may read oddly in places. Post corrections in the comments or on GitHub. In the game's other languages, the mod's own text shows in English.
+English, with machine translations to French, German, Italian, Polish, Portuguese (Brazil) and Spanish. Post corrections as a comment here or on GitHub as a new issue.
 
 [h2]Saves[/h2]
 
