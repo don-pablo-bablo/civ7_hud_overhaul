@@ -76,7 +76,7 @@ import { ICON as VICTORIES, ordinal, standings, victoryClasses } from "./hud-ove
 
 const TAG = "[hud-overhaul]";
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "130";
+const BUILD = "132";
 const COMPONENT = "hud-overhaul-tooltips";
 const PINNED = "hud-overhaul-tip-pinned";
 const QUIET = "hud-overhaul-tip-quiet"; // on <html> while one is locked and the mouse is on the top bar
@@ -1391,8 +1391,7 @@ function cityStateRow(box, entry, value = "", negative = false, detailed = false
 		host = div("");
 		box.append(host);
 		clickable(host, () => {
-			closePinned();
-			window.dispatchEvent(new RaiseDiplomacyEvent(entry.id));
+			openDiplomacy(entry.id);
 			if (entry.location) Camera.lookAtPlot(entry.location);
 		});
 	}
@@ -1548,8 +1547,7 @@ function leaderRow(box, leader, detailed) {
 		host = div("");
 		box.append(host);
 		clickable(host, () => {
-			closePinned();
-			window.dispatchEvent(new RaiseDiplomacyEvent(leader.id));
+			openDiplomacy(leader.id);
 		});
 	}
 	const value = div(leader.level > 0 ? "hud-overhaul-tip-positive" : "", signed(leader.level));
@@ -1630,8 +1628,7 @@ function warCard(box, war, mine, detailed) {
 		host = div("");
 		box.append(host);
 		clickable(host, () => {
-			closePinned();
-			window.dispatchEvent(new RaiseDiplomacyEvent(war.right.id));
+			openDiplomacy(war.right.id);
 		});
 	}
 	const card = div(`hud-overhaul-tip-war${mine ? " hud-overhaul-tip-war-mine" : ""}`);
@@ -1855,6 +1852,8 @@ const closedGroups = new Set();
 function group(box, key, title, count, detailed, size = count) {
 	const closed = !!(detailed && size && closedGroups.has(key));
 	section(box, closed && count != null ? `${title} (${count})` : title);
+	// The diplomacy panel finds each group's column by its key.
+	box.lastChild.previousSibling.dataset.group = key;
 	if (detailed && size) groupToggle(box.lastChild.previousSibling, key, closed);
 	return !closed;
 }
@@ -1871,7 +1870,44 @@ function groupToggle(heading, key, closed) {
 		if (closed) closedGroups.delete(key);
 		else closedGroups.add(key);
 		drawPinned();
+		for (const redraw of redrawn) redraw();
 	});
+}
+
+// What the diplomacy panel (hud-overhaul-diplomacy.js) adds: a redraw for
+// each group opened or closed, and what to do as a row opens a diplomacy
+// screen. The panel shows the panels below with more room.
+const redrawn = new Set();
+const leaving = new Set();
+export function onGroupToggle(redraw) {
+	redrawn.add(redraw);
+}
+export function onLeave(leave) {
+	leaving.add(leave);
+}
+
+// Opens `id`'s diplomacy screen, as the game's list of independents and
+// city-states does, closing the locked tooltip and the diplomacy panel.
+function openDiplomacy(id) {
+	closePinned();
+	for (const leave of leaving) leave();
+	window.dispatchEvent(new RaiseDiplomacyEvent(id));
+}
+
+// The diplomacy panel's tabs: [pill's data-icon, the game's name for the
+// tab, its panel, the groups in its left column]. Every other group goes
+// in the right one.
+export const DIPLOMACY_TABS = [
+	[CITY_STATES, "LOC_DIPLOMACY_ACTIONS_INDEPENDENTS_AND_CITY_STATES", (detailed) => cityStatesPanel(detailed), ["citystates-mine", "citystates-befriending", "citystates-others"]],
+	[LEADERS, "LOC_DIPLOMACY_ACTIONS_RELATIONSHIPS_HEADER", (detailed) => leadersPanel(detailed), ["leaders-ALLIANCE", "leaders-HELPFUL", "leaders-FRIENDLY"]],
+	[WARS, "LOC_DIPLOMACY_WARS_HEADER", (detailed) => warsPanel(detailed), ["wars-mine"]],
+];
+
+// Opens the diplomacy panel on a tab, given a pill's data-icon; set by the
+// panel.
+let diplomacyPanel = null;
+export function setDiplomacyPanel(open) {
+	diplomacyPanel = open;
 }
 
 // The unit panel's icons for health, moves and melee strength.
@@ -2153,8 +2189,10 @@ function onLinkClick(event) {
 
 // A click on a pill with one of these tooltips locks it open, or closes it
 // when it is the one open, in place of opening the pill's screen: the
-// tooltip's head opens that. It runs on the top bar before the pills' own
-// listeners, the game's and this mod's, and stops them.
+// tooltip's head opens that. A diplomacy pill opens the diplomacy panel on
+// its tab instead. It runs on the top bar
+// before the pills' own listeners, the game's and this mod's, and stops
+// them.
 function onActivate(event) {
 	try {
 		if (!enabled() || !partOn("tooltips")) return;
@@ -2163,7 +2201,11 @@ function onActivate(event) {
 		event.stopImmediatePropagation();
 		event.stopPropagation();
 		event.preventDefault();
-		if (pinned?.pill == pill) closePinned();
+		// A diplomacy pill opens the panel on its tab, where there is one.
+		if (diplomacyPanel && DIPLOMACY_TABS.some(([icon]) => icon == pill.dataset.icon)) {
+			closePinned();
+			diplomacyPanel(pill.dataset.icon);
+		} else if (pinned?.pill == pill) closePinned();
 		else openPinned(pill);
 	} catch (error) {
 		console.error(`${TAG} tooltips: ${error}`);
