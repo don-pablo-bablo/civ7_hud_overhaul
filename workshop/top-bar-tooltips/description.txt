@@ -16,6 +16,7 @@ It adds these to the game's gold, science, culture, happiness, influence and set
 [*]Treasure convoys
 [*]Great works
 [*]Religion
+[*]City-states and independents
 [*]Victory standings
 [/list]
 

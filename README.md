@@ -3,7 +3,8 @@
 HUD Overhaul makes the main screen's panels smaller and sets them flush
 with the screen's edges, as in Civilization VI. The top bar gets pills for
 food, production, your units, happiness levels, trade routes, resources,
-treasure convoys, great works, religion and victory standings. Hover a pill
+treasure convoys, great works, religion, city-states and victory standings.
+Hover a pill
 for a summary of where its number comes from, or click it for each
 settlement's figures by source. Each part follows the game's text size and
 UI scaling, and can be resized or given back to the game.
@@ -51,6 +52,7 @@ science, culture, happiness, influence and settlements:
 - Treasure convoys
 - Great works
 - Religion
+- City-states and independents
 - Victory standings
 
 The pills sit on two rows, with room between them, or on one row if you
@@ -277,6 +279,20 @@ beliefs, each of your settlements' urban and rural people and their
 religion, and every religion's share of the world.
 
 ![The religion pill's detailed tooltip](docs/images/religion-tooltip.png)
+
+### City-states
+
+How many city-states you are suzerain of. The tooltip lists your
+city-states with the bonus you chose, and the independents you are
+befriending with your progress, its gain each turn and the turns left,
+in red when another leader is ahead. It counts the other city-states and
+independents you have met; the detailed tooltip lists them, with each
+city-state's suzerain, and those you have met but never seen on their own.
+Under each name is how it stands with you and whether it is in your
+Homelands or in Distant Lands, across Ocean from your capital, which
+bonuses such as Tonga's depend on. A city-state stands with you as its
+suzerain does. Each list starts with the nearest to your capital. In the
+detailed tooltip, a click on one opens its diplomacy screen.
 
 ### Victory standings
 

@@ -23,6 +23,7 @@ replacing them. Each script in `ui/` is listed in the modinfo.
 | `.../ui/hud-overhaul-resources.js` | the empire's resources by class as a pill in the top bar, through the game's mod slot, and its option |
 | `.../ui/hud-overhaul-greatworks.js` | the empire's great works as a pill in the top bar, through the game's mod slot, and its option |
 | `.../ui/hud-overhaul-religion.js` | your religion's share of the world's settlements as a pill in the top bar, through the game's mod slot, the data its tooltip reads, and its option |
+| `.../ui/hud-overhaul-citystates.js` | the city-states you are suzerain of as a pill in the top bar, through the game's mod slot, the city-states and independents its tooltip reads, and its option |
 | `.../ui/hud-overhaul-trade.js` | trade routes in use against the limit as a pill in the top bar, through the game's mod slot, and its option |
 | `.../ui/hud-overhaul-units.js` | your military units, civilians and, in the Exploration Age, missionaries as a pill in the top bar, through the game's mod slot, the list its tooltip reads, and its option |
 | `.../ui/hud-overhaul-happiness.js` | settlements at each happiness level as a pill in the top bar, through the game's mod slot, and its option |

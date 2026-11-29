@@ -1,4 +1,4 @@
-HUD Overhaul makes the main screen's panels smaller and sets them flush with the screen's edges, as in Civilization VI. The top bar gets pills for food, production, your units, happiness levels, trade routes, resources, treasure convoys, great works, religion and victory standings. Hover a pill for a summary of where its number comes from, or click it for each settlement's figures by source. Each part follows the game's text size and UI scaling, and can be resized or given back to the game.
+HUD Overhaul makes the main screen's panels smaller and sets them flush with the screen's edges, as in Civilization VI. The top bar gets pills for food, production, your units, happiness levels, trade routes, resources, treasure convoys, great works, religion, city-states and victory standings. Hover a pill for a summary of where its number comes from, or click it for each settlement's figures by source. Each part follows the game's text size and UI scaling, and can be resized or given back to the game.
 
 It aims to work alongside other UI mods: see Compatibility below for the ones tested with it. The screenshots show it before and after, and each detailed tooltip.
 
@@ -20,6 +20,7 @@ The top bar's text is smaller, and it adds these to the game's gold, science, cu
 [*]Treasure convoys
 [*]Great works
 [*]Religion
+[*]City-states and independents
 [*]Victory standings
 [/list]
 
