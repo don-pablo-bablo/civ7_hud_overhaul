@@ -32,10 +32,11 @@
 
 import { ModdingRegistry } from "../../core/ui/modding-registry-handler/modding-registry-handler.js";
 import { addOptions, onTextSize, OPTION_GROUPS, readSettings, setStyle, textOffset, writeSetting } from "./hud-overhaul-settings.js";
+import { routesTo } from "./hud-overhaul-commerce.js";
 
 const TAG = "[hud-overhaul]";
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "4";
+const BUILD = "6";
 const COMPONENT = "hud-overhaul-citystates";
 const ENTRY = "hud-overhaul-citystates-entry";
 const TEXT = "hud-overhaul-citystates-text";
@@ -156,7 +157,7 @@ export function cityStates(player) {
 			suzerainIcon: suzerainId == -1 ? "" : portraitOf(suzerainId, player),
 			bonus,
 			actions: other.isIndependent ? befriendActions(other, player) : [],
-			tradeRoutes: other.isMinor ? (player.Trade?.countPlayerTradeRoutesTo(other.id) ?? 0) : 0,
+			tradeRoutes: other.isMinor ? routesTo(player, other.id) : 0,
 			// Only to sort by; the far side of the map when unseen.
 			distance: location && capital ? GameplayMap.getPlotDistance(capital.x, capital.y, location.x, location.y) : Infinity,
 		};

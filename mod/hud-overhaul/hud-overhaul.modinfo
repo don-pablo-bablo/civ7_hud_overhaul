@@ -56,8 +56,9 @@
 					     settlements, and its option. -->
 					<Item>ui/hud-overhaul-units.js</Item>
 					<!-- Opens the commerce screen on a tab, for the resources, trade and
-					     treasure pills. They import it; it is listed here too so the game
-					     is sure to serve it. -->
+					     treasure pills, and counts trade routes for the trade and
+					     city-states pills. They import it; it is listed here too so the
+					     game is sure to serve it. -->
 					<Item>ui/hud-overhaul-commerce.js</Item>
 					<!-- Settlements at each happiness level, in the top bar, and its
 					     option. The top bar's mod pills show in the order listed here, from
