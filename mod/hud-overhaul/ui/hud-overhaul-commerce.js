@@ -1,6 +1,8 @@
 // Opens the commerce screen on one of its tabs, for the resources, trade
 // and treasure pills and their tooltips. The screen takes no tab to open on,
-// so its tab button is sent the left click the game's own input sends.
+// so its tab button is sent the left click the game's own input sends. Also
+// counts your trade routes to a leader or city-state, for the trade and
+// city-states pills.
 //
 // It is its own file so that no pill script imports another: a pill
 // registers when its script first runs, and the top bar shows the mod pills
@@ -13,7 +15,7 @@ import { ContextManager } from "../../core/ui/context-manager/context-manager.js
 
 const TAG = "[hud-overhaul]";
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "1";
+const BUILD = "2";
 const SCREEN = "screen-resource-allocation";
 
 // The commerce screen's tabs, by their title.
@@ -48,6 +50,22 @@ export function openCommerce(tab) {
 		}
 	};
 	requestAnimationFrame(find);
+}
+
+// How many of your routes go to a leader or city-state. The game's count
+// leaves out routes no Merchant started, such as the free route Tonga gets
+// from a new city-state on becoming its suzerain, yet those fill the slot
+// too: no Merchant can start one there. Your routes list has every route of
+// yours, each with your settlement as its target and theirs as its nearest
+// city. Routes other leaders start to you are theirs, so not in it.
+export function routesTo(player, id) {
+	const trade = player.Trade;
+	if (!trade) return 0;
+	let routes = 0;
+	for (const route of trade.getCurrentTradeRoutes?.() ?? []) {
+		if (route.nearestCityId?.owner == id) routes++;
+	}
+	return Math.max(trade.countPlayerTradeRoutesTo(id), routes);
 }
 
 console.error(`${TAG} commerce loaded, civ7lab:build commerce ${BUILD}`);
