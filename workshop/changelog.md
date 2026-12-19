@@ -2,6 +2,11 @@
 
 Each release's notes, as posted on the Steam Workshop. The newest is first.
 
+## 1.6.1 (19 December 2026)
+
+- The trade routes pill now counts free routes from city-states, such as Tonga's.
+- The trade routes tooltip opens faster.
+
 ## 1.6.0 (29 November 2026)
 
 - Three new pills show your city-states, your relationships with other leaders, and your wars.
