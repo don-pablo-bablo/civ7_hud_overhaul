@@ -22,12 +22,12 @@
 // below the mod root. Log and bail, never throw.
 
 import { ModdingRegistry } from "../../core/ui/modding-registry-handler/modding-registry-handler.js";
-import { COMMERCE_TABS, openCommerce } from "./hud-overhaul-commerce.js";
+import { COMMERCE_TABS, openCommerce, routesTo } from "./hud-overhaul-commerce.js";
 import { addOptions, OPTION_GROUPS, readSettings, setStyle, writeSetting } from "./hud-overhaul-settings.js";
 
 const TAG = "[hud-overhaul]";
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "20";
+const BUILD = "24";
 const COMPONENT = "hud-overhaul-trade";
 const ENTRY = "hud-overhaul-trade-entry";
 const TEXT = "hud-overhaul-trade-text";
@@ -55,7 +55,7 @@ export function partners(player) {
 		const capital = other.isMinor ? other.Cities?.getCapital?.() : null;
 		list.push([
 			Locale.compose(capital ? capital.name : other.name),
-			player.Trade.countPlayerTradeRoutesTo(other.id),
+			routesTo(player, other.id),
 			player.Trade.getTradeCapacityFromPlayer(other.id),
 			portrait(other),
 			other.isMinor,
@@ -93,12 +93,26 @@ const REASONS = [
 // other settlement is, `gold` what the route pays its owner.
 // Routes that would bring no resources are left out, as the commerce screen
 // leaves them out.
+//
+// The game takes about half a second to project the routes on a big map, so
+// the lists are kept until one of STALE happens. The lists are shared: read
+// them, never change them.
 export function tradeRoutes(player) {
+	if (kept?.player !== player.id) kept = { player: player.id, lists: projectRoutes(player) };
+	return kept.lists;
+}
+
+// The lists tradeRoutes last made, and whose they are, or null.
+let kept = null;
+
+function projectRoutes(player) {
 	const lists = { active: [], available: [], unavailable: [] };
 	const trade = player.Trade;
 	if (!trade) return lists;
 	const status = TradeRouteStatus;
 	const options = TradeRouteSearchOptions.INCLUDE_FAILED + TradeRouteSearchOptions.EXTENDED_STATUS;
+	// Your routes to each owner, counted once per owner, not once per route.
+	const counts = new Map();
 	for (const route of trade.projectPossibleTradeRoutes(options) ?? []) {
 		const has = (name) => route.status?.includes(status[name]) ?? false;
 		if (has("NO_RESOURCES")) continue;
@@ -112,7 +126,8 @@ export function tradeRoutes(player) {
 			if (info) resources.push({ icon: UI.getIconURL(info.ResourceType) });
 		}
 		const gold = (route.exportYields ?? []).filter((y) => y.yieldType == YieldTypes.YIELD_GOLD).reduce((sum, y) => sum + y.amount, 0);
-		const atLimit = trade.countPlayerTradeRoutesTo(city.owner) >= trade.getTradeCapacityFromPlayer(city.owner);
+		if (!counts.has(city.owner)) counts.set(city.owner, routesTo(player, city.owner));
+		const atLimit = counts.get(city.owner) >= trade.getTradeCapacityFromPlayer(city.owner);
 		const reasons = REASONS.filter(([name]) => has(name) && (name != "NEED_MORE_FRIENDSHIP" || atLimit)).map(([, key]) => Locale.compose(key));
 		const entry = {
 			city: Locale.compose(city.name),
@@ -162,6 +177,10 @@ const EVENTS = [
 	"DiplomacyEventStarted",
 	"DiplomacyEventEnded",
 ];
+
+// What makes the kept routes stale: all of EVENTS, and settlements founded,
+// lost or traded, which add or take away routes' ends.
+const STALE = [...EVENTS, "CityAddedToMap", "CityRemovedFromMap", "CityTransfered"];
 
 // Each one on screen, for the option to update at once.
 const attached = new Set();
@@ -255,6 +274,7 @@ function addOption() {
 
 try {
 	setStyle("hud-overhaul-trade", STYLES);
+	for (const event of STALE) engine.on(event, () => (kept = null));
 	Controls.define(COMPONENT, { createInstance: Trade });
 	ModdingRegistry.add({ parentID: "panel-yield-banner", componentTag: COMPONENT, modSlot: "yield-banner-mod-slot" });
 	// A top bar already on screen has asked for its mod elements before this
