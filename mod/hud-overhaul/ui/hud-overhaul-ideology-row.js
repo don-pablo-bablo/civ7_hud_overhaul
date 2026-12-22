@@ -18,11 +18,11 @@
 
 import { DiploRibbonData } from "../../base-standard/ui/diplo-ribbon/model-diplo-ribbon.js";
 import { ICON } from "./hud-overhaul-ribbon.js";
-import { onTextSize, setStyle, textOffset } from "./hud-overhaul-settings.js";
+import { onEngineEvents, onTextSize, setStyle, textOffset } from "./hud-overhaul-settings.js";
 
 const TAG = "[hud-overhaul]";
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "8";
+const BUILD = "9";
 const STYLE_ID = "hud-overhaul-ideology-row";
 // The game's ideology symbol, as its text shows it.
 const SYMBOL = "blp:fi_nar_rew_ideology_64";
@@ -105,14 +105,18 @@ try {
 		return rows;
 	};
 	// The game sends no event when a leader adopts an ideology, so every
-	// leader's rows are updated each turn.
-	engine.on("PlayerTurnActivated", () => {
-		try {
-			for (const player of Players.getAlive()) if (player.isMajor) DiploRibbonData.queueYieldUpdate(player.id);
-		} catch (error) {
-			console.error(`${TAG} ideology row: ${error}`);
-		}
-	});
+	// leader's rows are updated at the start of each of your turns.
+	onEngineEvents(
+		["PlayerTurnActivated"],
+		() => {
+			try {
+				for (const player of Players.getAlive()) if (player.isMajor) DiploRibbonData.queueYieldUpdate(player.id);
+			} catch (error) {
+				console.error(`${TAG} ideology row: ${error}`);
+			}
+		},
+		["PlayerTurnActivated"],
+	);
 	onTextSize(apply);
 	// A ribbon drawn before this loaded lacks the row until rebuilt.
 	refresh();

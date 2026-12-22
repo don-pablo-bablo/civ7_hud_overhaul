@@ -19,11 +19,11 @@
 
 import { ContextManager } from "../../core/ui/context-manager/context-manager.js";
 import { ModdingRegistry } from "../../core/ui/modding-registry-handler/modding-registry-handler.js";
-import { addOptions, onTextSize, OPTION_GROUPS, readSettings, setStyle, textOffset, writeSetting } from "./hud-overhaul-settings.js";
+import { addOptions, onEngineEvents, onTextSize, OPTION_GROUPS, readSettings, setStyle, textOffset, writeSetting } from "./hud-overhaul-settings.js";
 
 const TAG = "[hud-overhaul]";
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "9";
+const BUILD = "10";
 const COMPONENT = "hud-overhaul-happiness";
 const ENTRY = "hud-overhaul-happiness-entry";
 const LEVELS = "hud-overhaul-happiness-levels";
@@ -118,17 +118,12 @@ class Happiness extends Component {
 		this.onUpdate();
 		// In case the game draws the entry after this frame.
 		requestAnimationFrame(this.onUpdate);
-		engine.on("PlayerTurnActivated", this.onUpdate);
-		engine.on("CityYieldChanged", this.onUpdate);
-		engine.on("CityAddedToMap", this.onUpdate);
-		engine.on("CityRemovedFromMap", this.onUpdate);
+		const events = ["PlayerTurnActivated", "CityYieldChanged", "CityAddedToMap", "CityRemovedFromMap"];
+		this.stopEvents = onEngineEvents(events, this.onUpdate, events);
 	}
 
 	onDetach() {
-		engine.off("PlayerTurnActivated", this.onUpdate);
-		engine.off("CityYieldChanged", this.onUpdate);
-		engine.off("CityAddedToMap", this.onUpdate);
-		engine.off("CityRemovedFromMap", this.onUpdate);
+		this.stopEvents?.();
 		attached.delete(this);
 		super.onDetach();
 	}

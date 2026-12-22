@@ -18,11 +18,11 @@
 // below the mod root. Log and bail, never throw.
 
 import { ModdingRegistry } from "../../core/ui/modding-registry-handler/modding-registry-handler.js";
-import { addOptions, enabled as modEnabled, OPTION_GROUPS, readSettings, setStyle, writeSetting } from "./hud-overhaul-settings.js";
+import { addOptions, enabled as modEnabled, onEngineEvents, OPTION_GROUPS, readSettings, setStyle, writeSetting } from "./hud-overhaul-settings.js";
 
 const TAG = "[hud-overhaul]";
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "4";
+const BUILD = "5";
 const COMPONENT = "hud-overhaul-celebration";
 const SPAN = "hud-overhaul-celebration-text";
 const TOOLTIP = "LOC_YIELD_HAPPINESS";
@@ -66,15 +66,12 @@ class Celebration extends Component {
 		super.onAttach();
 		attached.add(this);
 		this.onUpdate();
-		engine.on("PlayerTurnActivated", this.onUpdate);
-		engine.on("PlayerYieldChanged", this.onUpdate);
-		engine.on("CityYieldChanged", this.onUpdate);
+		const events = ["PlayerTurnActivated", "PlayerYieldChanged", "CityYieldChanged"];
+		this.stopEvents = onEngineEvents(events, this.onUpdate, events);
 	}
 
 	onDetach() {
-		engine.off("PlayerTurnActivated", this.onUpdate);
-		engine.off("PlayerYieldChanged", this.onUpdate);
-		engine.off("CityYieldChanged", this.onUpdate);
+		this.stopEvents?.();
 		attached.delete(this);
 		super.onDetach();
 	}

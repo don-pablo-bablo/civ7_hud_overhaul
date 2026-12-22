@@ -36,13 +36,13 @@
 // below the mod root. Log and bail, never throw.
 
 import { ModdingRegistry } from "../../core/ui/modding-registry-handler/modding-registry-handler.js";
-import { addOptions, onTextSize, OPTION_GROUPS, readSettings, setStyle, textOffset, writeSetting } from "./hud-overhaul-settings.js";
+import { addOptions, onEngineEvents, onTextSize, OPTION_GROUPS, readSettings, setStyle, textOffset, writeSetting } from "./hud-overhaul-settings.js";
 import { FULL } from "./hud-overhaul-edition.js";
 
 const TAG = "[hud-overhaul]";
 const rem = (px) => `${(px / 18).toFixed(4)}rem`;
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "17";
+const BUILD = "18";
 const COMPONENT = "hud-overhaul-settlement-cap";
 const OVER = "hud-overhaul-over-cap";
 const PENALTY = "hud-overhaul-cap-penalty";
@@ -213,23 +213,12 @@ class SettlementCap extends Component {
 		this.onUpdate();
 		// In case the game draws the entry after this frame.
 		requestAnimationFrame(this.onUpdate);
-		engine.on("PlayerSettlementCapChanged", this.onUpdate);
-		engine.on("CityAddedToMap", this.onUpdate);
-		engine.on("CityRemovedFromMap", this.onUpdate);
-		engine.on("CityGovernmentLevelChanged", this.onUpdate);
-		engine.on("PlayerTurnActivated", this.onUpdate);
-		engine.on("CityPopulationChanged", this.onUpdate);
-		engine.on("CityYieldChanged", this.onUpdate);
+		const events = ["PlayerSettlementCapChanged", "CityAddedToMap", "CityRemovedFromMap", "CityGovernmentLevelChanged", "PlayerTurnActivated", "CityPopulationChanged", "CityYieldChanged"];
+		this.stopEvents = onEngineEvents(events, this.onUpdate, events);
 	}
 
 	onDetach() {
-		engine.off("PlayerSettlementCapChanged", this.onUpdate);
-		engine.off("CityAddedToMap", this.onUpdate);
-		engine.off("CityRemovedFromMap", this.onUpdate);
-		engine.off("CityGovernmentLevelChanged", this.onUpdate);
-		engine.off("PlayerTurnActivated", this.onUpdate);
-		engine.off("CityPopulationChanged", this.onUpdate);
-		engine.off("CityYieldChanged", this.onUpdate);
+		this.stopEvents?.();
 		attached.delete(this);
 		super.onDetach();
 	}

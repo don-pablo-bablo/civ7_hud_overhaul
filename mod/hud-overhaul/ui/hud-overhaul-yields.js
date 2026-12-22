@@ -20,11 +20,11 @@
 
 import { ContextManager } from "../../core/ui/context-manager/context-manager.js";
 import { ModdingRegistry } from "../../core/ui/modding-registry-handler/modding-registry-handler.js";
-import { addOptions, OPTION_GROUPS, readSettings, setStyle, writeSetting } from "./hud-overhaul-settings.js";
+import { addOptions, onEngineEvents, OPTION_GROUPS, readSettings, setStyle, writeSetting } from "./hud-overhaul-settings.js";
 
 const TAG = "[hud-overhaul]";
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "4";
+const BUILD = "5";
 const COMPONENT = "hud-overhaul-yield-totals";
 
 // [yield type, icon, tooltip, class, text colour]
@@ -66,17 +66,12 @@ class YieldTotals extends Component {
 			}
 		}
 		this.onUpdate();
-		engine.on("CityYieldChanged", this.onUpdate);
-		engine.on("PlayerTurnActivated", this.onUpdate);
-		engine.on("CityAddedToMap", this.onUpdate);
-		engine.on("CityRemovedFromMap", this.onUpdate);
+		const events = ["CityYieldChanged", "PlayerTurnActivated", "CityAddedToMap", "CityRemovedFromMap"];
+		this.stopEvents = onEngineEvents(events, this.onUpdate, events);
 	}
 
 	onDetach() {
-		engine.off("CityYieldChanged", this.onUpdate);
-		engine.off("PlayerTurnActivated", this.onUpdate);
-		engine.off("CityAddedToMap", this.onUpdate);
-		engine.off("CityRemovedFromMap", this.onUpdate);
+		this.stopEvents?.();
 		super.onDetach();
 	}
 

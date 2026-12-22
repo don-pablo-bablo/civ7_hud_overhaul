@@ -57,7 +57,7 @@
 import { ContextManager } from "../../core/ui/context-manager/context-manager.js";
 import { RaiseDiplomacyEvent } from "../../base-standard/ui/diplomacy/diplomacy-events.js";
 import { ModdingRegistry } from "../../core/ui/modding-registry-handler/modding-registry-handler.js";
-import { enabled, onSize, onTextSize, partOn, setStyle, size, textOffset } from "./hud-overhaul-settings.js";
+import { enabled, onEngineEvents, onSize, onTextSize, partOn, setStyle, size, textOffset } from "./hud-overhaul-settings.js";
 import { celebration } from "./hud-overhaul-celebration.js";
 import { COMMERCE_TABS, openCommerce } from "./hud-overhaul-commerce.js";
 import { greatWorks, ICON as GREAT_WORKS, LEAD as GREAT_WORKS_ICON, openGreatWorks, WORK_YIELDS } from "./hud-overhaul-greatworks.js";
@@ -76,7 +76,7 @@ import { ICON as VICTORIES, ordinal, standings, victoryClasses } from "./hud-ove
 
 const TAG = "[hud-overhaul]";
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "132";
+const BUILD = "133";
 const COMPONENT = "hud-overhaul-tooltips";
 const PINNED = "hud-overhaul-tip-pinned";
 const QUIET = "hud-overhaul-tip-quiet"; // on <html> while one is locked and the mouse is on the top bar
@@ -2324,15 +2324,12 @@ class Tooltips extends Component {
 		this.onUpdate();
 		// In case the game draws the pills after this frame.
 		requestAnimationFrame(this.onUpdate);
-		engine.on("PlayerTurnActivated", this.onUpdate);
-		engine.on("PlayerYieldChanged", this.onUpdate);
-		engine.on("CityYieldChanged", this.onUpdate);
+		const events = ["PlayerTurnActivated", "PlayerYieldChanged", "CityYieldChanged"];
+		this.stopEvents = onEngineEvents(events, this.onUpdate, events);
 	}
 
 	onDetach() {
-		engine.off("PlayerTurnActivated", this.onUpdate);
-		engine.off("PlayerYieldChanged", this.onUpdate);
-		engine.off("CityYieldChanged", this.onUpdate);
+		this.stopEvents?.();
 		attached.delete(this);
 		closePinned();
 		super.onDetach();

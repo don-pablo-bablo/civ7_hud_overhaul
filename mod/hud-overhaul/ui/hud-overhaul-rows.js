@@ -48,11 +48,11 @@
 // below the mod root. Log and bail, never throw.
 
 import { ModdingRegistry } from "../../core/ui/modding-registry-handler/modding-registry-handler.js";
-import { addOptions, enabled, onSize, onTextSize, OPTION_GROUPS, readSettings, setStyle, size, writeSetting } from "./hud-overhaul-settings.js";
+import { addOptions, enabled, onEngineEvents, onSize, onTextSize, OPTION_GROUPS, readSettings, setStyle, size, writeSetting } from "./hud-overhaul-settings.js";
 
 const TAG = "[hud-overhaul]";
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "18";
+const BUILD = "19";
 const COMPONENT = "hud-overhaul-rows";
 const IN_SLOT = "hud-overhaul-in-slot"; // on the top bar while its pills are in the slot
 const TWO = "hud-overhaul-two-rows"; // on the top bar while it has two rows
@@ -279,11 +279,11 @@ class Rows extends Component {
 		// the bar has slid in: measured while it moves, its place is off.
 		requestAnimationFrame(() => requestAnimationFrame(this.onUpdate));
 		setTimeout(this.onUpdate, 1000);
-		for (const name of EVENTS) engine.on(name, this.onUpdate);
+		this.stopEvents = onEngineEvents(EVENTS, this.onUpdate, ["PlayerTurnActivated"]);
 	}
 
 	onDetach() {
-		for (const name of EVENTS) engine.off(name, this.onUpdate);
+		this.stopEvents?.();
 		this.resized?.disconnect();
 		this.added?.disconnect();
 		attached.delete(this);

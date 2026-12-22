@@ -21,11 +21,11 @@
 // below the mod root. Log and bail, never throw.
 
 import { ModdingRegistry } from "../../core/ui/modding-registry-handler/modding-registry-handler.js";
-import { addOptions, onTextSize, OPTION_GROUPS, readSettings, setStyle, textOffset, writeSetting } from "./hud-overhaul-settings.js";
+import { addOptions, onEngineEvents, onTextSize, OPTION_GROUPS, readSettings, setStyle, textOffset, writeSetting } from "./hud-overhaul-settings.js";
 
 const TAG = "[hud-overhaul]";
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "4";
+const BUILD = "5";
 const COMPONENT = "hud-overhaul-leaders";
 const ENTRY = "hud-overhaul-leaders-entry";
 const LEVELS = "hud-overhaul-leaders-levels";
@@ -163,11 +163,11 @@ class Leaders extends Component {
 		this.onUpdate();
 		// In case the game draws the entry after this frame.
 		requestAnimationFrame(this.onUpdate);
-		for (const name of EVENTS) engine.on(name, this.onUpdate);
+		this.stopEvents = onEngineEvents(EVENTS, this.onUpdate, ["PlayerTurnActivated"]);
 	}
 
 	onDetach() {
-		for (const name of EVENTS) engine.off(name, this.onUpdate);
+		this.stopEvents?.();
 		attached.delete(this);
 		super.onDetach();
 	}

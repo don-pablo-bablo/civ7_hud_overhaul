@@ -9,7 +9,7 @@ replacing them. Each script in `ui/` is listed in the modinfo.
 |---|---|
 | `mod/hud-overhaul/` | the mod itself |
 | `.../ui/hud-overhaul-layout.js` | dock plate and row, Journal, minimap and turn dial, and the option that turns the mod off |
-| `.../ui/hud-overhaul-settings.js` | saved settings, the Add-ons tab and its groups, the parts of the HUD the player can give back to the game, each part's size and their options, and the switch that removes every stylesheet while the mod is off |
+| `.../ui/hud-overhaul-settings.js` | saved settings, the Add-ons tab and its groups, the parts of the HUD the player can give back to the game, each part's size and their options, the switch that removes every stylesheet while the mod is off, and `onEngineEvents`, which every script listens to the game through: once a frame at most, and only to events about the local player where asked |
 | `.../ui/hud-overhaul-edition.js` | which mod the scripts run in, this or Pablo's Top Bar and Tooltips, and its settings key |
 | `.../ui/hud-overhaul-theme.js` | the colour and opacity of the top bar and plates, and their options |
 | `.../ui/hud-overhaul-tracker.js` | the World Tracker in game: reads research and civic, draws it with the Journal under the dock, and its +/- |

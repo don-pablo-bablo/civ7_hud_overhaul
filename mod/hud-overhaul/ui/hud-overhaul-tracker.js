@@ -16,12 +16,12 @@
 
 import { ContextManager } from "../../core/ui/context-manager/context-manager.js";
 import { Icon } from "../../core/ui/utilities/utilities-image.js";
-import { addOptions, onPart, onTextSize, OPTION_GROUPS, partOn, readSettings, setStyle, textOffset, writeSetting } from "./hud-overhaul-settings.js";
+import { addOptions, onEngineEvents, onPart, onTextSize, OPTION_GROUPS, partOn, readSettings, setStyle, textOffset, writeSetting } from "./hud-overhaul-settings.js";
 import { render, styles } from "./hud-overhaul-tracker-render.js";
 
 const TAG = "[hud-overhaul]";
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "12";
+const BUILD = "13";
 const SLOT = "hud-overhaul-tracker-slot";
 
 const CHOOSERS = {
@@ -230,7 +230,8 @@ function start() {
 		}
 	}).observe(harness, { childList: true });
 
-	for (const name of [
+	// Every one of them is about one player's research or civics.
+	const events = [
 		"PlayerTurnActivated",
 		"ScienceYieldChanged",
 		"TechTreeChanged",
@@ -240,9 +241,8 @@ function start() {
 		"CultureTreeChanged",
 		"CultureTargetChanged",
 		"CultureNodeCompleted",
-	]) {
-		engine.on(name, draw);
-	}
+	];
+	onEngineEvents(events, draw, events);
 	draw();
 	return true;
 }

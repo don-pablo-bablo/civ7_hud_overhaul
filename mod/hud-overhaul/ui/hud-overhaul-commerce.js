@@ -15,7 +15,7 @@ import { ContextManager } from "../../core/ui/context-manager/context-manager.js
 
 const TAG = "[hud-overhaul]";
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "2";
+const BUILD = "3";
 const SCREEN = "screen-resource-allocation";
 
 // The commerce screen's tabs, by their title.
@@ -58,14 +58,28 @@ export function openCommerce(tab) {
 // too: no Merchant can start one there. Your routes list has every route of
 // yours, each with your settlement as its target and theirs as its nearest
 // city. Routes other leaders start to you are theirs, so not in it.
+//
+// A pill asks this for every leader and city-state it lists, so the list
+// is read once and its counts kept until the code running now is done.
 export function routesTo(player, id) {
 	const trade = player.Trade;
 	if (!trade) return 0;
-	let routes = 0;
-	for (const route of trade.getCurrentTradeRoutes?.() ?? []) {
-		if (route.nearestCityId?.owner == id) routes++;
+	return Math.max(trade.countPlayerTradeRoutesTo(id), ownersOf(player).get(id) ?? 0);
+}
+
+// Your routes to each owner, and whose they are, or null.
+let counted = null;
+
+function ownersOf(player) {
+	if (counted?.player === player.id) return counted.owners;
+	const owners = new Map();
+	for (const route of player.Trade.getCurrentTradeRoutes?.() ?? []) {
+		const owner = route.nearestCityId?.owner;
+		if (owner != null) owners.set(owner, (owners.get(owner) ?? 0) + 1);
 	}
-	return Math.max(trade.countPlayerTradeRoutesTo(id), routes);
+	counted = { player: player.id, owners };
+	Promise.resolve().then(() => (counted = null));
+	return owners;
 }
 
 console.error(`${TAG} commerce loaded, civ7lab:build commerce ${BUILD}`);
