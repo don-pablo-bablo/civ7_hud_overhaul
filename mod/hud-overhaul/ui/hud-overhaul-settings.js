@@ -269,6 +269,42 @@ export function onTextSize(callback) {
 	if (typeof engine !== "undefined") engine.on("UIFontScaleChanged", callback);
 }
 
+// Calls back once, on the next frame, however many of the engine events come
+// in before it. Events named in `own` count only when they are about the
+// local player: their turn starting, or one of their cities, units or
+// yields, as the game's own top bar checks. Between turns the AI sends these
+// for every city and unit it has, and a redraw for each dropped the frame
+// rate. An event that names no player always counts. Returns a function that
+// stops listening.
+export function onEngineEvents(events, callback, own = []) {
+	if (typeof engine === "undefined") return () => {};
+	let frame = 0;
+	const run = () => {
+		frame = 0;
+		callback();
+	};
+	const handlers = events.map((name) => {
+		const mine = own.includes(name);
+		const handler = (data) => {
+			if (mine && !isLocal(data)) return;
+			if (!frame) frame = requestAnimationFrame(run);
+		};
+		engine.on(name, handler);
+		return [name, handler];
+	});
+	return () => {
+		for (const [name, handler] of handlers) engine.off(name, handler);
+		if (frame) cancelAnimationFrame(frame);
+		frame = 0;
+	};
+}
+
+// False only for an event about another player.
+function isLocal(data) {
+	const owner = data?.player ?? data?.cityID?.owner ?? data?.unit?.owner;
+	return owner == null || owner == GameContext.localObserverID;
+}
+
 // The parts of the HUD the player can give back to the game, each with a
 // switch in the parts group: [part, option text, its description], in the
 // order they show. The top bar has no switch, only its size. While a part

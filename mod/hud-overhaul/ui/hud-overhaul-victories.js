@@ -22,11 +22,11 @@
 
 import { ContextManager } from "../../core/ui/context-manager/context-manager.js";
 import { ModdingRegistry } from "../../core/ui/modding-registry-handler/modding-registry-handler.js";
-import { addOptions, onTextSize, OPTION_GROUPS, readSettings, setStyle, textOffset, writeSetting } from "./hud-overhaul-settings.js";
+import { addOptions, onEngineEvents, onTextSize, OPTION_GROUPS, readSettings, setStyle, textOffset, writeSetting } from "./hud-overhaul-settings.js";
 
 const TAG = "[hud-overhaul]";
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "5";
+const BUILD = "6";
 const COMPONENT = "hud-overhaul-victories";
 const ENTRY = "hud-overhaul-victories-entry";
 const RANKS = "hud-overhaul-victories-ranks";
@@ -150,19 +150,11 @@ class Victories extends Component {
 		this.onUpdate();
 		// In case the game draws the entry after this frame.
 		requestAnimationFrame(this.onUpdate);
-		engine.on("PlayerTurnActivated", this.onUpdate);
-		engine.on("VictoryPointsChanged", this.onUpdate);
-		engine.on("VictoryCountdownChanged", this.onUpdate);
-		engine.on("VictoryDominanceChanged", this.onUpdate);
-		engine.on("DiplomacyMeetMajors", this.onUpdate);
+		this.stopEvents = onEngineEvents(["PlayerTurnActivated", "VictoryPointsChanged", "VictoryCountdownChanged", "VictoryDominanceChanged", "DiplomacyMeetMajors"], this.onUpdate, ["PlayerTurnActivated"]);
 	}
 
 	onDetach() {
-		engine.off("PlayerTurnActivated", this.onUpdate);
-		engine.off("VictoryPointsChanged", this.onUpdate);
-		engine.off("VictoryCountdownChanged", this.onUpdate);
-		engine.off("VictoryDominanceChanged", this.onUpdate);
-		engine.off("DiplomacyMeetMajors", this.onUpdate);
+		this.stopEvents?.();
 		attached.delete(this);
 		super.onDetach();
 	}

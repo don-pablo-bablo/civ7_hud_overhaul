@@ -19,11 +19,11 @@
 
 import { DiploRibbonData } from "../../base-standard/ui/diplo-ribbon/model-diplo-ribbon.js";
 import { religion, shown, SYMBOL } from "./hud-overhaul-religion.js";
-import { setStyle } from "./hud-overhaul-settings.js";
+import { onEngineEvents, setStyle } from "./hud-overhaul-settings.js";
 
 const TAG = "[hud-overhaul]";
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "5";
+const BUILD = "6";
 const STYLE_ID = "hud-overhaul-religion-row";
 
 const rem = (px) => `${(px / 18).toFixed(4)}rem`;
@@ -87,11 +87,12 @@ try {
 			console.error(`${TAG} religion row: ${error}`);
 		}
 	};
-	for (const name of ["CityReligionChanged", "ReligionFounded"]) engine.on(name, onReligion);
+	// Any city's religion changes every leader's share, so these count
+	// whoever they are about, once a frame.
+	onEngineEvents(["CityReligionChanged", "ReligionFounded"], onReligion);
 	// The row appears when a religion is founded in a later age, and the
 	// stylesheet with it.
-	engine.on("ReligionFounded", apply);
-	engine.on("PlayerTurnActivated", apply);
+	onEngineEvents(["ReligionFounded", "PlayerTurnActivated"], apply, ["PlayerTurnActivated"]);
 	// A ribbon drawn before this loaded lacks the row until rebuilt.
 	refresh();
 	console.error(`${TAG} religion row loaded, civ7lab:build religion-row ${BUILD}`);

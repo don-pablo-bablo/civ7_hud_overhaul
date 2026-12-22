@@ -21,7 +21,7 @@ import { addOptions, enabled, onPart, onSize, onTextSize, OPTION_GROUPS, partOn,
 (() => {
 	const TAG = "[hud-overhaul]";
 	// Bump on every edit to this file. UI.log then shows which build ran.
-	const BUILD = "25";
+	const BUILD = "26";
 	const rem = (px) => `${(px / 18).toFixed(4)}rem`;
 	// Text: px at the game's Small text size, moved by the player's.
 	const text = (px) => rem(px + textOffset());
@@ -198,9 +198,9 @@ import { addOptions, enabled, onPart, onSize, onTextSize, OPTION_GROUPS, partOn,
 		.harness quest-list fxs-minus-plus.invisible { visibility: visible; }
 		.harness quest-list .quest-item-container { flex: auto; min-width: 0; }
 		/* The quest list shrinks to fit under the heading. Stock gives it
-		   the whole Journal's height, so it ran past the bottom. */
+		   the whole Journal's height, so it ran past the bottom. The game
+		   reads no max-height: none, and logs an error for it. */
 		.harness quest-list .quest-item-container > fxs-scrollable {
-			max-height: none;
 			min-height: 0;
 			flex-shrink: 1;
 		}

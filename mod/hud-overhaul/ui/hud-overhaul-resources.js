@@ -24,11 +24,11 @@
 
 import { ModdingRegistry } from "../../core/ui/modding-registry-handler/modding-registry-handler.js";
 import { COMMERCE_TABS, openCommerce } from "./hud-overhaul-commerce.js";
-import { addOptions, onTextSize, OPTION_GROUPS, readSettings, setStyle, textOffset, writeSetting } from "./hud-overhaul-settings.js";
+import { addOptions, onEngineEvents, onTextSize, OPTION_GROUPS, readSettings, setStyle, textOffset, writeSetting } from "./hud-overhaul-settings.js";
 
 const TAG = "[hud-overhaul]";
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "11";
+const BUILD = "12";
 const COMPONENT = "hud-overhaul-resources";
 const ENTRY = "hud-overhaul-resources-entry";
 const COUNTS = "hud-overhaul-resources-counts";
@@ -125,21 +125,12 @@ class Resources extends Component {
 		this.onUpdate();
 		// In case the game draws the entry after this frame.
 		requestAnimationFrame(this.onUpdate);
-		engine.on("PlayerTurnActivated", this.onUpdate);
-		engine.on("ResourceAssigned", this.onUpdate);
-		engine.on("ResourceUnassigned", this.onUpdate);
-		engine.on("ResourceCapChanged", this.onUpdate);
-		engine.on("ConstructibleAddedToMap", this.onUpdate);
-		engine.on("CityAddedToMap", this.onUpdate);
+		const events = ["PlayerTurnActivated", "ResourceAssigned", "ResourceUnassigned", "ResourceCapChanged", "ConstructibleAddedToMap", "CityAddedToMap"];
+		this.stopEvents = onEngineEvents(events, this.onUpdate, events);
 	}
 
 	onDetach() {
-		engine.off("PlayerTurnActivated", this.onUpdate);
-		engine.off("ResourceAssigned", this.onUpdate);
-		engine.off("ResourceUnassigned", this.onUpdate);
-		engine.off("ResourceCapChanged", this.onUpdate);
-		engine.off("ConstructibleAddedToMap", this.onUpdate);
-		engine.off("CityAddedToMap", this.onUpdate);
+		this.stopEvents?.();
 		attached.delete(this);
 		super.onDetach();
 	}
