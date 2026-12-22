@@ -2,6 +2,10 @@
 
 Each release's notes, as posted on the Steam Workshop. The newest is first.
 
+## 1.6.2 (22 December 2026)
+
+- The frame rate no longer drops between turns.
+
 ## 1.6.1 (19 December 2026)
 
 - The trade routes pill now counts free routes from city-states, such as Tonga's.
