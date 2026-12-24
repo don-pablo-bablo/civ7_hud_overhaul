@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UI only: it changes no rules, yields or definitions. AffectsSavedGames is 0, so it can be
+     added to or removed from a game in progress.
+
+     The hud-overhaul scripts are HUD Overhaul's own, copied in by tools/build-mods.mjs; this
+     folder keeps only what is this mod's. It works with HUD Overhaul, with Pablo's Top Bar and
+     Tooltips, or alone. -->
+<Mod id="pablo-trade-screen" version="1.0.0" xmlns="ModInfo">
+	<Properties>
+		<Name>Pablo's Trade Screen</Name>
+		<Description>Replaces the resources and trade screen. See every resource at a glance and which imports a war would cost you, assign resources with a click each or all at once, and search trade routes by resource.</Description>
+		<Authors>Pablo</Authors>
+		<AffectsSavedGames>0</AffectsSavedGames>
+		<Package>Mod</Package>
+	</Properties>
+	<Dependencies>
+		<Mod id="base-standard" title="LOC_MODULE_BASE_STANDARD_NAME"/>
+	</Dependencies>
+	<ActionCriteria>
+		<Criteria id="always">
+			<AlwaysMet/>
+		</Criteria>
+	</ActionCriteria>
+	<ActionGroups>
+		<ActionGroup id="pablo-trade-screen-ui" scope="game" criteria="always">
+			<Actions>
+				<UIScripts>
+					<!-- Trade routes, shared with HUD Overhaul. -->
+					<Item>ui/hud-overhaul-commerce.js</Item>
+					<Item>ui/hud-overhaul-routes.js</Item>
+					<!-- Reads the game and assigns resources; draws the tabs; moves
+					     a controller's cursor. The screen imports them; they are listed here too so the game is sure to
+					     serve them. -->
+					<Item>ui/trade-screen-data.js</Item>
+					<Item>ui/trade-screen-cursor.js</Item>
+					<Item>ui/trade-screen-render.js</Item>
+					<Item>ui/trade-screen-focus.js</Item>
+					<!-- The screen, in place of the game's. -->
+					<Item>ui/trade-screen.js</Item>
+				</UIScripts>
+				<UpdateText>
+					<Item>text/en_us/TradeScreenText.xml</Item>
+					<Item locale="de_DE">text/de_de/TradeScreenText.xml</Item>
+					<Item locale="es_ES">text/es_es/TradeScreenText.xml</Item>
+					<Item locale="fr_FR">text/fr_fr/TradeScreenText.xml</Item>
+					<Item locale="it_IT">text/it_it/TradeScreenText.xml</Item>
+					<Item locale="pl_PL">text/pl_pl/TradeScreenText.xml</Item>
+					<Item locale="pt_BR">text/pt_br/TradeScreenText.xml</Item>
+				</UpdateText>
+			</Actions>
+		</ActionGroup>
+	</ActionGroups>
+</Mod>

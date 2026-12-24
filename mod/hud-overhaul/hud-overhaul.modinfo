@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- UI only: it changes no rules, yields or definitions. AffectsSavedGames is 0, so it can be
      added to or removed from a game in progress. -->
-<Mod id="pablo-hud-overhaul" version="1.6.2" xmlns="ModInfo">
+<Mod id="pablo-hud-overhaul" version="1.6.3" xmlns="ModInfo">
 	<Properties>
 		<Name>Pablo's HUD Overhaul</Name>
 		<Description>Lays out the main game screen more like Civilization VI: a top bar and panels in a colour of your choice, a World Tracker under the tech and civic dock, coloured yield pills with more of them, your units, detailed tooltips, and a compact leader ribbon. Each part can be resized or left as the game has it. Works with Drongo's Leader Ribbons, Map Trix, Ready or Not and No Gradients. Options are in Options > Add-ons.</Description>
@@ -60,6 +60,10 @@
 					     city-states pills. They import it; it is listed here too so the
 					     game is sure to serve it. -->
 					<Item>ui/hud-overhaul-commerce.js</Item>
+					<!-- The trade routes themselves, for the trade pill and its tooltip.
+					     They import it; it is listed here too so the game is sure to
+					     serve it. -->
+					<Item>ui/hud-overhaul-routes.js</Item>
 					<!-- Settlements at each happiness level, in the top bar, and its
 					     option. The top bar's mod pills show in the order listed here, from
 					     this one to the victories. -->

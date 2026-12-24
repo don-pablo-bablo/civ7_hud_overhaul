@@ -3,8 +3,8 @@
      added to or removed from a game in progress.
 
      The scripts and InGameText.xml are HUD Overhaul's own, copied in by
-     tools/build-top-bar.mjs; this folder keeps only what differs. -->
-<Mod id="pablo-top-bar-tooltips" version="1.3.2" xmlns="ModInfo">
+     tools/build-mods.mjs; this folder keeps only what differs. -->
+<Mod id="pablo-top-bar-tooltips" version="1.3.3" xmlns="ModInfo">
 	<Properties>
 		<Name>Pablo's Top Bar and Tooltips</Name>
 		<Description>The top bar from Pablo's HUD Overhaul on its own: coloured yield pills, more pills for your units, settlements, happiness, trade, resources, treasure, great works, religion, city-states, relationships, wars and victories, on one row or two, and a detailed tooltip on each that can be locked open. Each pill can be turned off, and the top bar and tooltips resized. Does nothing while Pablo's HUD Overhaul is on, which has all of this. Options are in Options > Add-ons.</Description>
@@ -36,6 +36,7 @@
 					<Item>ui/hud-overhaul-settlements.js</Item>
 					<Item>ui/hud-overhaul-units.js</Item>
 					<Item>ui/hud-overhaul-commerce.js</Item>
+					<Item>ui/hud-overhaul-routes.js</Item>
 					<Item>ui/hud-overhaul-happiness.js</Item>
 					<Item>ui/hud-overhaul-trade.js</Item>
 					<Item>ui/hud-overhaul-resources.js</Item>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation of the English, as a start. Corrections are welcome. -->
+<Database>
+	<LocalizedText>
+		<Replace Tag="LOC_TRADE_SCREEN_OWN" Language="it_IT">
+			<Text>Tue</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_IMPORTS" Language="it_IT">
+			<Text>Risorse importate</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_COUNT_IMPORTED" Language="it_IT">
+			<Text>{1_Count} d'importazione</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_SPREAD" Language="it_IT">
+			<Text>Distribuisci equamente</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_FILL" Language="it_IT">
+			<Text>Riempi gli slot liberi</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_REASSIGN" Language="it_IT">
+			<Text>Svuota e riassegna</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_FIRST" Language="it_IT">
+			<Text>Riempi prima</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_NO_FACTORY" Language="it_IT">
+			<Text>Nessuna fabbrica</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_OVER_OCEAN" Language="it_IT">
+			<Text>Oltre l'oceano</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_EACH" Language="it_IT">
+			<Text>{1_Yields} ciascuna</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_ASSIGN" Language="it_IT">
+			<Text>Assegna</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_ASSIGN_BY" Language="it_IT">
+			<Text>Assegna per</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_HOW_SETTLEMENT" Language="it_IT">
+			<Text>Scegli un insediamento, poi clicca sulle risorse</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_HOW_RESOURCE" Language="it_IT">
+			<Text>Scegli una risorsa, poi clicca sugli insediamenti</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_TOTAL_BONUS" Language="it_IT">
+			<Text>Bonus totale</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_MAX_REACHED" Language="it_IT">
+			<Text>Massimo raggiunto</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_NO_CHANGE" Language="it_IT">
+			<Text>Nessuna modifica</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_UNASSIGN" Language="it_IT">
+			<Text>Rimuovi</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_LAND_UNITS" Language="it_IT">
+			<Text>Unità terrestri</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_EMPIRE_WIDE" Language="it_IT">
+			<Text>In tutto l'impero</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_GOLD" Language="it_IT">
+			<Text>L'Oro acquista edifici che forniscono Oro, che danno PIL</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_GDP" Language="it_IT">
+			<Text>Le risorse assegnate danno PIL</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_GDP_FACTORY" Language="it_IT">
+			<Text>Le risorse Fabbrica danno più PIL di tutte</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_FOOD" Language="it_IT">
+			<Text>Il Cibo fa crescere presto le tue città</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_SCIENCE" Language="it_IT">
+			<Text>La Scienza sblocca Maestrie tecnologiche, che danno Innovazione</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_PROJECTS" Language="it_IT">
+			<Text>La Produzione completa Progetti, che danno Innovazione</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_SPECIALISTS" Language="it_IT">
+			<Text>Il Cibo fa crescere le città per avere specialisti</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_CULTURE" Language="it_IT">
+			<Text>La Cultura sblocca Meraviglie</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_WONDERS" Language="it_IT">
+			<Text>La Produzione costruisce Meraviglie, che danno Turismo</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_HAPPINESS" Language="it_IT">
+			<Text>La Felicità porta Celebrazioni, che danno Turismo</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_TRAIN" Language="it_IT">
+			<Text>La Produzione addestra unità</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_BUY" Language="it_IT">
+			<Text>L'Oro acquista unità</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_DOMINION" Language="it_IT">
+			<Text>Conquista insediamenti per ottenere Dominio</Text>
+		</Replace>
+	</LocalizedText>
+</Database>

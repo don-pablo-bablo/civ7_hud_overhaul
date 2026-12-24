@@ -5,9 +5,7 @@
 // a route could go to now, or why not. It shows from the start of the game,
 // 0/0 until a leader is met.
 //
-// The routes are the commerce screen's (populateTradeRoutes in
-// commerce-screen-model.js): every route the game projects from your
-// settlements, sorted by its status into active, available and not.
+// The routes themselves come from hud-overhaul-routes.js.
 //
 // The limit is per leader, so the total is the sum over the leaders met.
 //
@@ -23,11 +21,12 @@
 
 import { ModdingRegistry } from "../../core/ui/modding-registry-handler/modding-registry-handler.js";
 import { COMMERCE_TABS, openCommerce, routesTo } from "./hud-overhaul-commerce.js";
+import { portrait, ROUTE_EVENTS } from "./hud-overhaul-routes.js";
 import { addOptions, onEngineEvents, OPTION_GROUPS, readSettings, setStyle, writeSetting } from "./hud-overhaul-settings.js";
 
 const TAG = "[hud-overhaul]";
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "25";
+const BUILD = "26";
 const COMPONENT = "hud-overhaul-trade";
 const ENTRY = "hud-overhaul-trade-entry";
 const TEXT = "hud-overhaul-trade-text";
@@ -64,123 +63,22 @@ export function partners(player) {
 	return list;
 }
 
-// A leader's portrait, or a city-state's type, as the diplomacy screen
-// shows it, or "" if neither is found.
-function portrait(other) {
-	if (other.isMinor) {
-		const type = GameInfo.CityStateTypes.lookup(other.getCityStateCityStateType?.())?.CityStateType;
-		return type ? UI.getIconURL(`CITY_STATE_${type}`) : "";
-	}
-	const leader = GameInfo.Leaders.lookup(other.leaderType)?.LeaderType;
-	return leader ? UI.getIconURL(leader, "LEADER") : "";
-}
-
-// Why a route cannot start, for each status that stops one, in the order
-// shown. The capacity status shows only once the limit is reached, as the
-// commerce screen has it.
-const REASONS = [
-	["AT_WAR", "LOC_HUD_OVERHAUL_TIP_TRADE_AT_WAR"],
-	["NEED_MORE_FRIENDSHIP", "LOC_HUD_OVERHAUL_TIP_TRADE_AT_LIMIT"],
-	["DISTANCE", "LOC_HUD_OVERHAUL_TIP_TRADE_TOO_FAR"],
-	["NO_URBAN_SEA_ROUTE", "LOC_HUD_OVERHAUL_TIP_TRADE_NO_SEA_ROUTE"],
-	["OVER_OCEAN", "LOC_HUD_OVERHAUL_TIP_TRADE_OVER_OCEAN"],
-];
-
-// { active, available, unavailable }, each a list of routes: { city, town,
-// capital, owner, leader, portrait, cityState, sea, from, resources:
-// [{ icon }], gold, reasons: [text], location }. For a city-state,
-// `portrait` is its type's icon. `from` is your settlement nearest it, `location` where the
-// other settlement is, `gold` what the route pays its owner.
-// Routes that would bring no resources are left out, as the commerce screen
-// leaves them out.
-//
-// The game takes about half a second to project the routes on a big map, so
-// the lists are kept until one of STALE happens. The lists are shared: read
-// them, never change them.
-export function tradeRoutes(player) {
-	if (kept?.player !== player.id) kept = { player: player.id, lists: projectRoutes(player) };
-	return kept.lists;
-}
-
-// The lists tradeRoutes last made, and whose they are, or null.
-let kept = null;
-
-function projectRoutes(player) {
-	const lists = { active: [], available: [], unavailable: [] };
-	const trade = player.Trade;
-	if (!trade) return lists;
-	const status = TradeRouteStatus;
-	const options = TradeRouteSearchOptions.INCLUDE_FAILED + TradeRouteSearchOptions.EXTENDED_STATUS;
-	// Your routes to each owner, counted once per owner, not once per route.
-	const counts = new Map();
-	for (const route of trade.projectPossibleTradeRoutes(options) ?? []) {
-		const has = (name) => route.status?.includes(status[name]) ?? false;
-		if (has("NO_RESOURCES")) continue;
-		const city = Cities.get(route.targetCityId);
-		const from = Cities.get(route.nearestCityId);
-		const owner = city ? Players.get(city.owner) : null;
-		if (!city || !owner) continue;
-		const resources = [];
-		for (const payload of route.importPayloads ?? []) {
-			const info = GameInfo.Resources.lookup(payload.uniqueResource?.resource);
-			if (info) resources.push({ icon: UI.getIconURL(info.ResourceType) });
-		}
-		const gold = (route.exportYields ?? []).filter((y) => y.yieldType == YieldTypes.YIELD_GOLD).reduce((sum, y) => sum + y.amount, 0);
-		if (!counts.has(city.owner)) counts.set(city.owner, routesTo(player, city.owner));
-		const atLimit = counts.get(city.owner) >= trade.getTradeCapacityFromPlayer(city.owner);
-		const reasons = REASONS.filter(([name]) => has(name) && (name != "NEED_MORE_FRIENDSHIP" || atLimit)).map(([, key]) => Locale.compose(key));
-		const entry = {
-			city: Locale.compose(city.name),
-			town: city.isTown,
-			capital: city.isCapital,
-			owner: city.owner,
-			leader: Locale.compose(owner.name),
-			portrait: portrait(owner),
-			cityState: owner.isMinor,
-			sea: route.domain != DomainType.DOMAIN_LAND,
-			from: from ? Locale.compose(from.name) : "",
-			location: city.location,
-			resources,
-			gold,
-			reasons,
-		};
-		if (has("ALREADY_EXISTS")) lists.active.push(entry);
-		else if (has("SUCCESS")) lists.available.push(entry);
-		else lists.unavailable.push(entry);
-	}
-	const order = (a, b) => b.resources.length - a.resources.length || a.city.localeCompare(b.city);
-	for (const list of Object.values(lists)) list.sort(order);
-	return lists;
-}
+// Why a route cannot start, in words, for each of the reasons
+// hud-overhaul-routes.js gives.
+const REASONS = {
+	AT_WAR: "LOC_HUD_OVERHAUL_TIP_TRADE_AT_WAR",
+	NEED_MORE_FRIENDSHIP: "LOC_HUD_OVERHAUL_TIP_TRADE_AT_LIMIT",
+	DISTANCE: "LOC_HUD_OVERHAUL_TIP_TRADE_TOO_FAR",
+	NO_URBAN_SEA_ROUTE: "LOC_HUD_OVERHAUL_TIP_TRADE_NO_SEA_ROUTE",
+	OVER_OCEAN: "LOC_HUD_OVERHAUL_TIP_TRADE_OVER_OCEAN",
+};
+export const routeReasons = (route) => route.reasons.map((name) => Locale.compose(REASONS[name])).join(", ");
 
 // How many Merchants the player has, the units that start routes.
 export function merchants(player) {
 	const unit = GameInfo.Units.lookup("UNIT_MERCHANT");
 	return unit && player.Units ? player.Units.getNumUnitsOfType(unit.$hash) : 0;
 }
-
-// What changes the routes or their limits: routes starting and ending,
-// meeting a leader or a city-state, relationships, war and peace, and
-// diplomatic actions such as a rival's sabotage, which cuts the limit.
-// Techs, civics and age changes come in at the turn's start.
-const EVENTS = [
-	"PlayerTurnActivated",
-	"TradeRouteAddedToMap",
-	"TradeRouteRemovedFromMap",
-	"TradeRouteChanged",
-	"DiplomacyMeet",
-	"DiplomacyMeetMajors",
-	"DiplomacyRelationshipChanged",
-	"DiplomacyRelationshipLevelChanged",
-	"DiplomacyDeclareWar",
-	"DiplomacyMakePeace",
-	"DiplomacyEventStarted",
-	"DiplomacyEventEnded",
-];
-
-// What makes the kept routes stale: all of EVENTS, and settlements founded,
-// lost or traded, which add or take away routes' ends.
-const STALE = [...EVENTS, "CityAddedToMap", "CityRemovedFromMap", "CityTransfered"];
 
 // Each one on screen, for the option to update at once.
 const attached = new Set();
@@ -215,7 +113,7 @@ class Trade extends Component {
 		this.onUpdate();
 		// In case the game draws the entry after this frame.
 		requestAnimationFrame(this.onUpdate);
-		this.stopEvents = onEngineEvents(EVENTS, this.onUpdate, ["PlayerTurnActivated"]);
+		this.stopEvents = onEngineEvents(ROUTE_EVENTS, this.onUpdate, ["PlayerTurnActivated"]);
 	}
 
 	onDetach() {
@@ -274,7 +172,6 @@ function addOption() {
 
 try {
 	setStyle("hud-overhaul-trade", STYLES);
-	for (const event of STALE) engine.on(event, () => (kept = null));
 	Controls.define(COMPONENT, { createInstance: Trade });
 	ModdingRegistry.add({ parentID: "panel-yield-banner", componentTag: COMPONENT, modSlot: "yield-banner-mod-slot" });
 	// A top bar already on screen has asked for its mod elements before this

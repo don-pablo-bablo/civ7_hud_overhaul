@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation of the English, as a start. Corrections are welcome. -->
+<Database>
+	<LocalizedText>
+		<Replace Tag="LOC_TRADE_SCREEN_OWN" Language="pl_PL">
+			<Text>Własne</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_IMPORTS" Language="pl_PL">
+			<Text>Importowane zasoby</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_COUNT_IMPORTED" Language="pl_PL">
+			<Text>{1_Count} z importu</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_SPREAD" Language="pl_PL">
+			<Text>Rozdziel po równo</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_FILL" Language="pl_PL">
+			<Text>Wypełnij wolne miejsca</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_REASSIGN" Language="pl_PL">
+			<Text>Wyczyść i przydziel ponownie</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_FIRST" Language="pl_PL">
+			<Text>Najpierw ta</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_NO_FACTORY" Language="pl_PL">
+			<Text>Brak fabryki</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_OVER_OCEAN" Language="pl_PL">
+			<Text>Przez ocean</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_EACH" Language="pl_PL">
+			<Text>{1_Yields} za każdy</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_ASSIGN" Language="pl_PL">
+			<Text>Przydziel</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_ASSIGN_BY" Language="pl_PL">
+			<Text>Przydzielanie:</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_HOW_SETTLEMENT" Language="pl_PL">
+			<Text>Wybierz osiedle, a potem klikaj zasoby</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_HOW_RESOURCE" Language="pl_PL">
+			<Text>Wybierz zasób, a potem klikaj osiedla</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_TOTAL_BONUS" Language="pl_PL">
+			<Text>Łączna premia</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_MAX_REACHED" Language="pl_PL">
+			<Text>Osiągnięto maksimum</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_NO_CHANGE" Language="pl_PL">
+			<Text>Bez zmian</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_UNASSIGN" Language="pl_PL">
+			<Text>Usuń</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_LAND_UNITS" Language="pl_PL">
+			<Text>Jednostki lądowe</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_EMPIRE_WIDE" Language="pl_PL">
+			<Text>W całym imperium</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_GOLD" Language="pl_PL">
+			<Text>Za złoto kupisz budowle związane ze złotem, które dają PKB</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_GDP" Language="pl_PL">
+			<Text>Przypisane zasoby dają PKB</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_GDP_FACTORY" Language="pl_PL">
+			<Text>Zasoby fabryczne dają najwięcej PKB</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_FOOD" Language="pl_PL">
+			<Text>Żywność wcześnie rozwija twoje miasta</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_SCIENCE" Language="pl_PL">
+			<Text>Nauka odblokowuje mistrzostwa technologiczne, które dają innowację</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_PROJECTS" Language="pl_PL">
+			<Text>Produkcja realizuje projekty, które dają innowację</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_SPECIALISTS" Language="pl_PL">
+			<Text>Żywność rozwija miasta, by miały specjalistów</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_CULTURE" Language="pl_PL">
+			<Text>Kultura odblokowuje cuda</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_WONDERS" Language="pl_PL">
+			<Text>Produkcja wznosi cuda, które dają turystykę</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_HAPPINESS" Language="pl_PL">
+			<Text>Zadowolenie przynosi obchody, które dają turystykę</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_TRAIN" Language="pl_PL">
+			<Text>Produkcja szkoli jednostki</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_BUY" Language="pl_PL">
+			<Text>Za złoto kupisz jednostki</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_DOMINION" Language="pl_PL">
+			<Text>Zdobywaj osiedla, by zyskać dominację</Text>
+		</Replace>
+	</LocalizedText>
+</Database>
