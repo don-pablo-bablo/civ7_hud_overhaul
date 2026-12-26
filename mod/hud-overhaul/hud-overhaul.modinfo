@@ -102,6 +102,10 @@
 					     and wars pills' tooltips, opened from those pills. After the
 					     tooltips, whose panels it shows. -->
 					<Item>ui/hud-overhaul-diplomacy.js</Item>
+					<!-- The top bar with a controller: moves the Radial Menu prompt off the
+					     pills and the focus onto them. After the tooltips and the
+					     diplomacy panel, which it drives. -->
+					<Item>ui/hud-overhaul-controller.js</Item>
 					<!-- A compact leader ribbon: yields straight under the portrait, and its
 					     option. -->
 					<Item>ui/hud-overhaul-ribbon.js</Item>
