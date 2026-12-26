@@ -29,7 +29,7 @@ import { addOptions, enabled, ENABLED_EVENT, onPart, onSize, onTextSize, OPTION_
 const rem = (px) => `${(px / 18).toFixed(4)}rem`;
 const TAG = "[hud-overhaul]";
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "22";
+const BUILD = "23";
 const SYMBOL = "hud-overhaul-civ-symbol";
 const IMAGE = "hud-overhaul-civ-symbol__image"; // the symbol inside the badge's disc
 const IN_SLOT = "hud-overhaul-civ-symbol--in-slot"; // on the badge when the religion slot is empty
@@ -64,6 +64,7 @@ export function styles(offset = 0, k = 1, bar = 1) {
 	const grow = (px) => rem(px + offset);
 	const scale = SCALE * k;
 	return `
+.harness panel-diplo-ribbon .hud-overhaul-no-prompt { display: none; }
 /* Into the top right corner, as Civ VI's portrait. Stock holds the ribbon
    96px in from the right and 32px down, and draws the portrait 23px lower.
    Each panel's dark backing ends 8px inside the ribbon's right edge, so the
@@ -412,6 +413,14 @@ function keepOpen(root) {
 		const own = !!outer.querySelector(".diplo-ribbon__portrait.local-player");
 		const want = setting === "all" || (setting === "own" && own);
 		if (outer.classList.contains(KEEP_OPEN) !== want) outer.classList.toggle(KEEP_OPEN, want);
+	}
+	// The controller's button at the ribbon's left end, D-pad up, shows
+	// everyone's yields. With them always open it does nothing, so its prompt
+	// goes, as the game's own always-show option has it. It stays when there
+	// are more leaders than fit, as it then moves between them too.
+	for (const prompt of document.querySelectorAll(".harness panel-diplo-ribbon .diplo-ribbon-toggle__nav-help")) {
+		const idle = setting === "all" && !prompt.closest("panel-diplo-ribbon").component?.panArrows;
+		if (prompt.classList.contains("hud-overhaul-no-prompt") !== idle) prompt.classList.toggle("hud-overhaul-no-prompt", idle);
 	}
 }
 

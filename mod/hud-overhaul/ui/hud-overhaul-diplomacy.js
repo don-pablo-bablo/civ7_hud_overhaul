@@ -15,11 +15,11 @@
 // below the mod root. Log and bail, never throw.
 
 import { enabled, ENABLED_EVENT, setStyle } from "./hud-overhaul-settings.js";
-import { DIPLOMACY_TABS, onGroupToggle, onLeave, setDiplomacyPanel } from "./hud-overhaul-tooltips.js";
+import { controllerOnBar, DIPLOMACY_TABS, onGroupToggle, onLeave, setDiplomacyPanel } from "./hud-overhaul-tooltips.js";
 
 const TAG = "[hud-overhaul]";
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "3";
+const BUILD = "4";
 const PANEL = "hud-overhaul-diplomacy";
 
 const rem = (px) => `${(px / 18).toFixed(4)}rem`;
@@ -141,12 +141,26 @@ function show(icon) {
 	document.body.append(guard, root);
 	open = { guard, root, tabs, body, tab };
 	draw();
+	// With a controller, the right stick scrolls it from the focused pill.
+	const pill = document.activeElement?.closest?.("yield-bar-entry");
+	if (pill) requestAnimationFrame(() => scroll.component?.setEngineInputProxy?.(pill));
 }
 
-// Escape, or the controller's back, closes it.
+// For a controller on the top bar (hud-overhaul-controller.js): whether the
+// panel is open, closing it, and the tab before or after.
+export const diplomacyOpen = () => !!open;
+export const closeDiplomacy = close;
+export function stepDiplomacy(by) {
+	if (!open) return;
+	open.tab = Math.max(0, Math.min(DIPLOMACY_TABS.length - 1, open.tab + by));
+	draw();
+}
+
+// Escape closes it, or the controller's back when it is not on the top bar:
+// hud-overhaul-controller.js has the buttons then.
 function onInput(event) {
 	try {
-		if (!open || event.detail.status != InputActionStatuses.FINISH || !event.isCancelInput?.()) return;
+		if (!open || controllerOnBar() || event.detail.status != InputActionStatuses.FINISH || !event.isCancelInput?.()) return;
 		event.preventDefault();
 		event.stopPropagation();
 		close();

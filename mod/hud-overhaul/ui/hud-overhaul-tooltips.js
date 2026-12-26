@@ -56,6 +56,9 @@
 
 import { ContextManager } from "../../core/ui/context-manager/context-manager.js";
 import { RaiseDiplomacyEvent } from "../../base-standard/ui/diplomacy/diplomacy-events.js";
+import { PlotCursor } from "../../core/ui/input/plot-cursor.js";
+import { Icon } from "../../core/ui/utilities/utilities-image.js";
+import { IsControllerActive } from "../../core/ui-next/services/input.js";
 import { ModdingRegistry } from "../../core/ui/modding-registry-handler/modding-registry-handler.js";
 import { enabled, onEngineEvents, onSize, onTextSize, partOn, setStyle, size, textOffset } from "./hud-overhaul-settings.js";
 import { celebration } from "./hud-overhaul-celebration.js";
@@ -77,7 +80,7 @@ import { ICON as VICTORIES, ordinal, standings, victoryClasses } from "./hud-ove
 
 const TAG = "[hud-overhaul]";
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "134";
+const BUILD = "135";
 const COMPONENT = "hud-overhaul-tooltips";
 const PINNED = "hud-overhaul-tip-pinned";
 const QUIET = "hud-overhaul-tip-quiet"; // on <html> while one is locked and the mouse is on the top bar
@@ -374,9 +377,11 @@ function more(box, count) {
 }
 
 // A row in a locked tooltip that does `action` when clicked, lit under the
-// mouse as the unit rows are.
-function clickable(el, action) {
+// mouse as the unit rows are. `away` marks one that opens a screen, which a
+// controller leaves the top bar for.
+function clickable(el, action, away = false) {
 	el.classList.add("hud-overhaul-tip-click");
+	if (away) el.dataset.away = "1";
 	el.addEventListener("click", (event) => {
 		event.stopPropagation();
 		try {
@@ -395,7 +400,11 @@ function settlementBlock(box, location) {
 	const block = div("");
 	box.append(block);
 	clickable(block, () => {
-		if (location) Camera.lookAtPlot(location);
+		if (!location) return;
+		Camera.lookAtPlot(location);
+		// The controller's cursor too, so it is there when the player goes
+		// back to the map.
+		if (IsControllerActive()) PlotCursor.plotCursorCoords = location;
 	});
 	return block;
 }
@@ -907,7 +916,7 @@ function victoriesPanel(detailed) {
 			clickable(block, () => {
 				closePinned();
 				openVictoryTab(VICTORY_TABS[victory.cls]);
-			});
+			}, true);
 		}
 		// Headed as the other tooltips' groups: the emblem, the name and your
 		// place, over the rule, and under it the points to win. Locked, the
@@ -1394,7 +1403,7 @@ function cityStateRow(box, entry, value = "", negative = false, detailed = false
 		clickable(host, () => {
 			openDiplomacy(entry.id);
 			if (entry.location) Camera.lookAtPlot(entry.location);
-		});
+		}, true);
 	}
 	row(host, entry.type?.icon, entry.name, "", value, null, negative);
 	const line = host.lastChild;
@@ -1549,7 +1558,7 @@ function leaderRow(box, leader, detailed) {
 		box.append(host);
 		clickable(host, () => {
 			openDiplomacy(leader.id);
-		});
+		}, true);
 	}
 	const value = div(leader.level > 0 ? "hud-overhaul-tip-positive" : "", signed(leader.level));
 	row(host, leader.portrait, leader.name, "", value, null, leader.level < 0);
@@ -1630,7 +1639,7 @@ function warCard(box, war, mine, detailed) {
 		box.append(host);
 		clickable(host, () => {
 			openDiplomacy(war.right.id);
-		});
+		}, true);
 	}
 	const card = div(`hud-overhaul-tip-war${mine ? " hud-overhaul-tip-war-mine" : ""}`);
 	const middle = div("hud-overhaul-tip-war-middle");
@@ -1798,6 +1807,7 @@ function unitGroup(box, title, list, detailed) {
 	}
 	const unitRow = (unit, tag, value, target) => {
 		const el = div("hud-overhaul-tip-unit");
+		el.dataset.away = "1"; // selecting it takes the controller to the unit
 		row(el, unit.icon, unit.name, tag, "", null);
 		el.append(unitStats(unit, value));
 		box.append(el);
@@ -2026,14 +2036,23 @@ function inspectKey() {
 	}
 }
 
+// The key art with the inspect key on it, or with a controller, the button:
+// accept (A), which clicks a pill, and Back (B) once locked, where accept
+// clicks a row.
+function inspectArt(locked) {
+	const key = div("hud-overhaul-tip-key");
+	const button = IsControllerActive() && Icon.getIconFromActionName(locked ? "cancel" : "accept", InputDeviceType.Controller, Input.getActiveContext());
+	if (button) key.style.backgroundImage = `url("${button}")`;
+	else key.append(div("uppercase text-xs text-accent-1", inspectKey()));
+	return key;
+}
+
 // "INSPECT [K]" under a tooltip, or "CLOSE [K]" under a locked one, as the
-// plot tooltip has it: the word, then the key on the game's key art.
+// plot tooltip has it: the word, then the key.
 function hint(locked) {
 	const el = div("hud-overhaul-tip-hint");
 	const word = div(`font-body text-sm uppercase ${locked ? "text-accent-1" : "text-accent-3"}`, Locale.compose(locked ? "LOC_GENERIC_CLOSE" : "LOC_INSPECT_TOOLTIP"));
-	const key = div("hud-overhaul-tip-key");
-	key.append(div("uppercase text-xs text-accent-1", inspectKey()));
-	el.append(word, key);
+	el.append(word, inspectArt(locked));
 	return el;
 }
 
@@ -2213,6 +2232,32 @@ function onActivate(event) {
 	}
 }
 
+// The controller on a pill, or null once it leaves the bar: the pill counts
+// as under the mouse, and shows its tooltip. The game shows and hides
+// tooltips on focus and blur; sent again here, they show the tooltip after a
+// lock, and hide it under one.
+let focused = null;
+export function focusPill(pill) {
+	if (hovered == focused) hovered = null;
+	focused = pill;
+	if (pill) hovered = pill;
+	onBar = !!pill;
+	syncQuiet();
+	if (pill && document.activeElement == pill) pill.dispatchEvent(new FocusEvent("focus"));
+}
+
+// What a controller can do on a pill: inspect its tooltip, and open its
+// screen, or null without one.
+export function pillActions(pill) {
+	const found = enabled() && partOn("tooltips") && PANELS.find(([icon]) => icon == pill.dataset.icon);
+	return { inspect: !!found, open: (found && found[3]) || null };
+}
+
+export const controllerOnBar = () => !!focused;
+export function closeTooltip() {
+	closePinned();
+}
+
 function pinnedTag(pill) {
 	return PANELS.find(([icon]) => icon == pill.dataset.icon)?.[1];
 }
@@ -2270,14 +2315,18 @@ function openPinned(pill) {
 	if (widest) root.style.maxWidth = frameRem(widest * scale + SCROLLBAR + FRAME_PADDING * 2);
 	// Kept on screen: a pill near the right edge would push it off.
 	requestAnimationFrame(() => {
+		// The right stick scrolls it from the pill, which has the focus.
+		if (focused == pill) scroll.component?.setEngineInputProxy?.(pill);
 		const width = root.getBoundingClientRect().width;
 		root.style.left = `${Math.max(8, Math.min(pillRect.left, window.innerWidth - width - 8))}px`;
 	});
 	// After the game's redraw for the blank text.
 	setTimeout(() => {
 		pill.dispatchEvent(new MouseEvent("mouseleave"));
-		// Still under the mouse, for the key to close it.
-		hovered = pill;
+		if (focused == pill) pill.dispatchEvent(new FocusEvent("blur"));
+		// Still under the mouse, for the key to close it, unless the
+		// controller has moved on.
+		if (!focused || focused == pill) hovered = pill;
 		// Shown again once the game has closed it, for the next tooltip.
 		if (frame) setTimeout(() => (frame.style.opacity = ""), 300);
 	}, 0);
@@ -2287,6 +2336,8 @@ const INSPECT = ["keyboard-inspect-tooltip", "toggle-tooltip"];
 
 function onInput(event) {
 	try {
+		// hud-overhaul-controller.js has the buttons then.
+		if (focused) return;
 		const { name, status } = event.detail;
 		if (INSPECT.includes(name)) {
 			if (!pinned && !hovered) return;
