@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- All the text of the mod's own; the rest is the game's. -->
+<Database>
+	<LocalizedText>
+		<Replace Tag="LOC_TRADE_SCREEN_OWN" Language="en_US">
+			<Text>Yours</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_IMPORTS" Language="en_US">
+			<Text>Imported resources</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_COUNT_IMPORTED" Language="en_US">
+			<Text>{1_Count} imported</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_SPREAD" Language="en_US">
+			<Text>Spread evenly</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_FILL" Language="en_US">
+			<Text>Fill open slots</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_REASSIGN" Language="en_US">
+			<Text>Clear and reassign</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_FIRST" Language="en_US">
+			<Text>Fill first</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_NO_FACTORY" Language="en_US">
+			<Text>No factory</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_UNASSIGN" Language="en_US">
+			<Text>Unassign</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_OVER_OCEAN" Language="en_US">
+			<Text>Across ocean</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_EACH" Language="en_US">
+			<Text>{1_Yields} each</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_ASSIGN" Language="en_US">
+			<Text>Assign</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_ASSIGN_BY" Language="en_US">
+			<Text>Assign by</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_HOW_SETTLEMENT" Language="en_US">
+			<Text>Pick a settlement, then click resources</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_HOW_RESOURCE" Language="en_US">
+			<Text>Pick a resource, then click settlements</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_TOTAL_BONUS" Language="en_US">
+			<Text>Total bonus</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_MAX_REACHED" Language="en_US">
+			<Text>Max reached</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_NO_CHANGE" Language="en_US">
+			<Text>No change</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_LAND_UNITS" Language="en_US">
+			<Text>Land Units</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_EMPIRE_WIDE" Language="en_US">
+			<Text>Empire-wide</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_GOLD" Language="en_US">
+			<Text>Gold buys Gold Buildings, which earn GDP</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_GDP" Language="en_US">
+			<Text>Assigned resources earn GDP</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_GDP_FACTORY" Language="en_US">
+			<Text>Factory resources earn the most GDP</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_FOOD" Language="en_US">
+			<Text>Food grows your cities early</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_SCIENCE" Language="en_US">
+			<Text>Science unlocks tech masteries, which grant Innovation</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_PROJECTS" Language="en_US">
+			<Text>Production builds projects, which grant Innovation</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_SPECIALISTS" Language="en_US">
+			<Text>Food grows cities for specialists</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_CULTURE" Language="en_US">
+			<Text>Culture unlocks wonders</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_WONDERS" Language="en_US">
+			<Text>Production builds wonders, which earn Tourism</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_HAPPINESS" Language="en_US">
+			<Text>Happiness brings celebrations, which earn Tourism</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_TRAIN" Language="en_US">
+			<Text>Production trains units</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_BUY" Language="en_US">
+			<Text>Gold buys units</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_DOMINION" Language="en_US">
+			<Text>Capture settlements to earn Dominion</Text>
+		</Replace>
+	</LocalizedText>
+</Database>

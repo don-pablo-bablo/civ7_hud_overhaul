@@ -2,6 +2,10 @@
 
 Each release's notes, as posted on the Steam Workshop. The newest is first.
 
+## 1.6.3 (24 December 2026)
+
+- Refactor to use shared trade scripts with my other UI mods
+
 ## 1.6.2 (22 December 2026)
 
 - Fixed slowdowns between turns: the top bar pills redrew far more often than needed.

@@ -21,5 +21,5 @@ jobs:
         run: node tools/check-text.mjs
       - name: Scripts parse
         run: for file in mod/*/ui/*.js tools/*.mjs; do node --check "$file" || exit 1; done
-      - name: Build Pablo's Top Bar and Tooltips
-        run: node tools/build-top-bar.mjs
+      - name: Build the mods that share HUD Overhaul's scripts
+        run: node tools/build-mods.mjs

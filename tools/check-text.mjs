@@ -33,15 +33,15 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 
-const TEXT = ["mod/hud-overhaul/text/en_us/InGameText.xml", "mod/top-bar-tooltips/text/en_us/TopBarText.xml"];
-const CODE = ["mod/hud-overhaul", "mod/top-bar-tooltips"];
+const TEXT = ["mod/hud-overhaul/text/en_us/InGameText.xml", "mod/top-bar-tooltips/text/en_us/TopBarText.xml", "mod/trade-screen/text/en_us/TradeScreenText.xml"];
+const CODE = ["mod/hud-overhaul", "mod/top-bar-tooltips", "mod/trade-screen"];
 const GAME_KEYS = "tools/game-keys.txt";
 const OWN_TEXT = "tools/own-text.txt";
 const TRANSLATED_FROM = "tools/translated-from.txt";
 const GAME_TEXT = "tools/game-text.txt";
 // The longest words tools/game-text.txt keeps: labels, not sentences.
 const LABEL = 40;
-const MODINFOS = ["mod/hud-overhaul/hud-overhaul.modinfo", "mod/top-bar-tooltips/top-bar-tooltips.modinfo"];
+const MODINFOS = ["mod/hud-overhaul/hud-overhaul.modinfo", "mod/top-bar-tooltips/top-bar-tooltips.modinfo", "mod/trade-screen/trade-screen.modinfo"];
 // The game's languages the mods are translated into. Its others show the
 // English.
 const LANGUAGES = ["de_DE", "es_ES", "fr_FR", "it_IT", "pl_PL", "pt_BR"];
@@ -50,6 +50,9 @@ const args = process.argv.slice(2);
 const write = args.includes("--write");
 const at = args.indexOf("--game");
 const gamePath = at >= 0 ? args[at + 1] : existsSync("reference/Base") ? "reference" : null;
+
+// The keys the mods name themselves.
+const isOwn = (key) => /HUD_OVERHAUL|TRADE_SCREEN/.test(key);
 
 const errors = [];
 const fail = (message) => errors.push(message);
@@ -110,7 +113,7 @@ let gameKeys = new Set(listFile(GAME_KEYS));
 const fromGame = [...used.keys()].filter((key) => !own.has(key)).sort();
 for (const key of own.keys()) {
 	// A game key the mods give text, such as one the game leaves without.
-	if (!key.includes("HUD_OVERHAUL")) continue;
+	if (!isOwn(key)) continue;
 	if (!used.has(key)) fail(`${key} has text but no script uses it`);
 }
 
@@ -166,7 +169,7 @@ function checkOwnFromFile() {
 	for (const [print, ...keys] of listFile(GAME_TEXT, 4)) byHash.set(print, keys);
 	const kept = new Set(listFile(OWN_TEXT));
 	for (const [key, text] of own) {
-		if (!key.includes("HUD_OVERHAUL") || kept.has(key) || words(text).length > LABEL) continue;
+		if (!isOwn(key) || kept.has(key) || words(text).length > LABEL) continue;
 		const matches = byHash.get(hash(words(text)));
 		if (matches) fail(`${key} "${text.trim()}" is the game's text too: use ${matches.slice(0, 3).join(", ")}${matches.length > 3 ? ` or ${matches.length - 3} more` : ""}, or keep it in ${OWN_TEXT}`);
 	}
@@ -295,7 +298,7 @@ function checkGame(root) {
 	}
 	const kept = new Set(listFile(OWN_TEXT));
 	for (const [key, text] of own) {
-		if (!key.includes("HUD_OVERHAUL") || kept.has(key)) continue;
+		if (!isOwn(key) || kept.has(key)) continue;
 		const matches = (byWords.get(words(text)) ?? []).filter((k) => inOther.has(k));
 		if (!matches.length) continue;
 		// Same case first, then the game's own screens before its

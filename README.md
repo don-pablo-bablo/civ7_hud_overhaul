@@ -344,6 +344,55 @@ It has been played with all of these enabled at once:
   its icons for each happiness level show in the happiness levels pill and
   its tooltip.
 
+## Pablo's Trade Screen
+
+Replaces the resources and trade screen. This overhauls how you can assign
+resources: by resource, by settlement or via a new Focus tab. You can also
+search for resources that are in your empire, are imported or could be
+imported via a trade route.
+
+### Assign tab
+
+The Assign tab changes how you assign resources to settlements. It does away
+with the glitchy click-and-drag that the in-built screen supported. Now you
+assign by either settlement or resource and do the assignment via a click.
+For example, click on Assign by Settlement, click on your Capital and click
+on the resources on the left-hand side to assign them. Alternatively, click
+on Assign by Resource, click on Pearls and then click on the settlements to
+assign them to each one.
+
+You can also manage your factories in the Modern Age. You can select a
+factory and select the factory resource you want to assign to it, and it
+will fill the available slots in that settlement.
+
+### Trade Routes tab
+
+Trade Routes is similar to the existing screen, but allows you to search for
+an item. For example, if you want more of a certain factory resource, now
+you can easily find who to trade with to get it.
+
+### Empire tab
+
+Empire is the same as the existing Empire tab, showing what empire resources
+you have or have imported.
+
+### Resources tab
+
+Resources is a complete list of all the resources you have in your empire or
+have imported via trade routes. You can also easily search for items and see
+what items are at risk if you go to war with another leader.
+
+### Focus tab
+
+Focus is a way of auto-assigning resources to all settlements to increase
+specific yields. You can select multiple yields and choose whether to only
+fill open slots or clear and reassign all resources. You can also select the
+recommendation from one of your advisors to benefit a particular victory
+condition. You can hover over an advisor for the reasoning behind their
+recommendation.
+
+Controllers are not fully supported yet.
+
 ## Compatibility
 
 HUD Overhaul changes the top bar, the dock, the leader ribbon, the minimap

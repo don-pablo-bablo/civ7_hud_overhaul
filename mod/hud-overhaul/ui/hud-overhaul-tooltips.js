@@ -66,7 +66,8 @@ import { openReligion, religion, ICON as RELIGION } from "./hud-overhaul-religio
 import { cityStates, ICON as CITY_STATES, SYMBOL as CITY_STATE_SYMBOL } from "./hud-overhaul-citystates.js";
 import { ICON as LEADERS, leaders, STANDINGS } from "./hud-overhaul-leaders.js";
 import { ICON as WARS, wars } from "./hud-overhaul-wars.js";
-import { ICON as TRADE, merchants, partners, tradeRoutes } from "./hud-overhaul-trade.js";
+import { tradeRoutes } from "./hud-overhaul-routes.js";
+import { ICON as TRADE, merchants, partners, routeReasons } from "./hud-overhaul-trade.js";
 import { convoyAge, convoys, ICON as TREASURE, idleTreasure } from "./hud-overhaul-treasure.js";
 import { CITY_COLOUR, cityLimit, happinessRoom, LIMIT_COLOUR, TOWN_COLOUR } from "./hud-overhaul-settlements.js";
 import { FULL } from "./hud-overhaul-edition.js";
@@ -76,7 +77,7 @@ import { ICON as VICTORIES, ordinal, standings, victoryClasses } from "./hud-ove
 
 const TAG = "[hud-overhaul]";
 // Bump on every edit to this file. UI.log then shows which build ran.
-const BUILD = "133";
+const BUILD = "134";
 const COMPONENT = "hud-overhaul-tooltips";
 const PINNED = "hud-overhaul-tip-pinned";
 const QUIET = "hud-overhaul-tip-quiet"; // on <html> while one is locked and the mouse is on the top bar
@@ -1173,7 +1174,7 @@ function tradePanel(detailed) {
 	if (detailed && unavailable.length && group(box, "trade-unavailable", Locale.compose("LOC_HUD_OVERHAUL_TIP_UNAVAILABLE_ROUTES", unavailable.length), null, detailed, unavailable.length)) {
 		for (const [i, route] of unavailable.entries()) {
 			if (i) rule(box);
-			const reasons = route.reasons.join(", ");
+			const reasons = routeReasons(route);
 			routeRow(settlementBlock(box, route.location), route, false, reasons.charAt(0).toUpperCase() + reasons.slice(1));
 		}
 	}

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation of the English, as a start. Corrections are welcome. -->
+<Database>
+	<LocalizedText>
+		<Replace Tag="LOC_TRADE_SCREEN_OWN" Language="de_DE">
+			<Text>Eigene</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_IMPORTS" Language="de_DE">
+			<Text>Importierte Ressourcen</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_COUNT_IMPORTED" Language="de_DE">
+			<Text>{1_Count} importiert</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_SPREAD" Language="de_DE">
+			<Text>Gleichmäßig verteilen</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_FILL" Language="de_DE">
+			<Text>Freie Plätze füllen</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_REASSIGN" Language="de_DE">
+			<Text>Leeren und neu zuweisen</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_FIRST" Language="de_DE">
+			<Text>Zuerst füllen</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_NO_FACTORY" Language="de_DE">
+			<Text>Keine Fabrik</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_OVER_OCEAN" Language="de_DE">
+			<Text>Über den Ozean</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_EACH" Language="de_DE">
+			<Text>Je {1_Yields}</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_ASSIGN" Language="de_DE">
+			<Text>Zuweisen</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_ASSIGN_BY" Language="de_DE">
+			<Text>Zuweisen nach</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_HOW_SETTLEMENT" Language="de_DE">
+			<Text>Siedlung wählen, dann Ressourcen anklicken</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_HOW_RESOURCE" Language="de_DE">
+			<Text>Ressource wählen, dann Siedlungen anklicken</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_TOTAL_BONUS" Language="de_DE">
+			<Text>Gesamtbonus</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_MAX_REACHED" Language="de_DE">
+			<Text>Maximum erreicht</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_NO_CHANGE" Language="de_DE">
+			<Text>Keine Änderung</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_UNASSIGN" Language="de_DE">
+			<Text>Entfernen</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_LAND_UNITS" Language="de_DE">
+			<Text>Landeinheiten</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_EMPIRE_WIDE" Language="de_DE">
+			<Text>Reichsweit</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_GOLD" Language="de_DE">
+			<Text>Gold kauft Goldgebäude, die BIP bringen</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_GDP" Language="de_DE">
+			<Text>Zugewiesene Ressourcen bringen BIP</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_GDP_FACTORY" Language="de_DE">
+			<Text>Fabrikressourcen bringen das meiste BIP</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_FOOD" Language="de_DE">
+			<Text>Nahrung lässt Eure Städte früh wachsen</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_SCIENCE" Language="de_DE">
+			<Text>Wissenschaft schaltet Technologiemeisterungen frei, die Innovation bringen</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_PROJECTS" Language="de_DE">
+			<Text>Produktion baut Projekte, die Innovation bringen</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_SPECIALISTS" Language="de_DE">
+			<Text>Nahrung lässt Städte für Spezialisten wachsen</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_CULTURE" Language="de_DE">
+			<Text>Kultur schaltet Wunder frei</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_WONDERS" Language="de_DE">
+			<Text>Produktion baut Wunder, die Tourismus bringen</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_HAPPINESS" Language="de_DE">
+			<Text>Zufriedenheit bringt Feiern, die Tourismus bringen</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_TRAIN" Language="de_DE">
+			<Text>Produktion bildet Einheiten aus</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_BUY" Language="de_DE">
+			<Text>Gold kauft Einheiten</Text>
+		</Replace>
+		<Replace Tag="LOC_TRADE_SCREEN_WHY_DOMINION" Language="de_DE">
+			<Text>Erobert Siedlungen, um Vormacht zu erhalten</Text>
+		</Replace>
+	</LocalizedText>
+</Database>

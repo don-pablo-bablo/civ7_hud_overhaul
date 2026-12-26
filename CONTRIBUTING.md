@@ -27,6 +27,7 @@ replacing them. Each script in `ui/` is listed in the modinfo.
 | `.../ui/hud-overhaul-leaders.js` | how many leaders stand with you at each relationship level as a pill in the top bar, through the game's mod slot, the leaders and what made each relationship that its tooltip reads, and its option |
 | `.../ui/hud-overhaul-wars.js` | how many leaders you are at war with as a pill in the top bar, through the game's mod slot, every war and its war support that its tooltip reads, and its option |
 | `.../ui/hud-overhaul-trade.js` | trade routes in use against the limit as a pill in the top bar, through the game's mod slot, and its option |
+| `.../ui/hud-overhaul-routes.js` | the trade routes the game projects from your settlements, for the trade pill, its tooltip and the trade screen |
 | `.../ui/hud-overhaul-units.js` | your military units, civilians and, in the Exploration Age, missionaries as a pill in the top bar, through the game's mod slot, the list its tooltip reads, and its option |
 | `.../ui/hud-overhaul-happiness.js` | settlements at each happiness level as a pill in the top bar, through the game's mod slot, and its option |
 | `.../ui/hud-overhaul-victories.js` | your place in each victory as a pill in the top bar, through the game's mod slot, the standings its tooltip reads, and its option |
@@ -41,13 +42,20 @@ replacing them. Each script in `ui/` is listed in the modinfo.
 | `.../ui/hud-overhaul-drongo.js` | the leader ribbon with Drongo's Leader Ribbons, which replaces the game's ribbon files, and its option; only while that mod is on |
 | `.../text/en_us/InGameText.xml` | all the text players see: options, pills, tooltips and the World Tracker |
 | `mod/top-bar-tooltips/` | Pablo's Top Bar and Tooltips: only its modinfo, its `hud-overhaul-edition.js` and its option headings |
-| `tools/build-top-bar.mjs` | builds Pablo's Top Bar and Tooltips in `build/top-bar-tooltips` from both folders |
+| `mod/trade-screen/` | Pablo's Trade Screen: its modinfo, text and own scripts |
+| `.../ui/trade-screen.js` | the trade screen in place of the game's commerce screen: its frame and tabs, and the queue and undo for assigning |
+| `.../ui/trade-screen-data.js` | reads resources, settlements and leaders from the game, works out what one more resource adds and what a focus would change, and assigns and takes back resources |
+| `.../ui/trade-screen-render.js` | draws the tabs from plain data, with no engine calls, so the mock draws the same screen |
+| `.../ui/trade-screen-cursor.js` | the controller's cursor on the tabs: where each direction takes it, and where it goes once a tab is drawn again, with no engine calls |
+| `.../ui/trade-screen-focus.js` | works out what resources add, percentages included, and which go where for the yields or advisor chosen, with no engine calls |
+| `tools/build-mods.mjs` | builds the mods that share HUD Overhaul's scripts, in `build/top-bar-tooltips` and `build/trade-screen` |
 | `tools/mock/` | browser mocks and their fixtures |
 | `tools/live/measure.js` | run in a running game, reports where each HUD piece sits |
 | `tools/live/capture.js` | run in a running game, captures the mocks' cases: the top bar, a ribbon entry and every tooltip, with this mod's stylesheets |
 | `workshop/description.txt` | the Steam Workshop description, in Steam's BBCode |
 | `workshop/changelog.md` | HUD Overhaul's release notes, newest first, as posted on the Workshop |
 | `workshop/top-bar-tooltips/` | Pablo's Top Bar and Tooltips' Workshop description, release notes, preview image and gallery, a screenshot per tooltip |
+| `workshop/trade-screen/` | Pablo's Trade Screen's Workshop description, release notes, preview image and gallery, a screenshot per tab |
 | `workshop/preview.jpg` | the Steam Workshop preview image, 560px square |
 | `docs/images/` | the README's screenshots, which also go in the Workshop gallery |
 | `reference` | gitignored link to the game's resources folder |
@@ -59,7 +67,7 @@ same scripts. Its folder holds only what differs; the build copies each file
 its modinfo lists from there, or else from `mod/hud-overhaul/`:
 
 ```bash
-node tools/build-top-bar.mjs
+node tools/build-mods.mjs
 civ7lab mod install build/top-bar-tooltips
 ```
 
@@ -68,6 +76,28 @@ Run the build again after every change to a shared file. In it,
 and the tooltips, with their sizes and no switches, and settings are kept
 under its own key. Its modinfo loads nothing while HUD Overhaul is on, so
 the two never run together.
+
+## Pablo's Trade Screen
+
+A third mod that replaces the game's commerce screen. It is built the same
+way, and works with either of the others or alone:
+
+```bash
+node tools/build-mods.mjs
+civ7lab mod install build/trade-screen
+```
+
+It registers its own `CommerceScreen` in the game's `ComponentRegistry` with
+a higher priority, so no game file is replaced. If it cannot open, the
+game's own screen opens instead. Its text keys start with
+`LOC_TRADE_SCREEN_`. Its mock:
+
+```bash
+civ7lab mock serve --root . --renderer tools/mock/commerce-render.js --fixtures tools/mock/commerce-fixtures.js
+```
+
+In it, the arrow keys and Enter stand in for a controller on the case last
+clicked or hovered. Moving the mouse hides the cursor again.
 
 ## How the game builds the screen
 
@@ -231,11 +261,16 @@ cannot load, so the mocks draw flat stand-ins.
 - For Pablo's Top Bar and Tooltips, bump `version` in its modinfo, build it,
   and upload `build/top-bar-tooltips/` through its own Workshop item, with
   the gallery from `workshop/top-bar-tooltips/gallery/`.
+- For Pablo's Trade Screen, do the same with `build/trade-screen/`.
+- When a change touches scripts the mods share, release every mod that ships
+  them from the same commit, so that they all run the same version.
 - Each mod's release notes list only what its players see change. A fix to
   the World Tracker goes in HUD Overhaul's alone; one to a tooltip goes in
-  both. Code moved between files and tools changes go in neither.
-- Add each mod's notes to the top of its changelog, `workshop/changelog.md`
-  or `workshop/top-bar-tooltips/changelog.md`, in the same pull request as
+  both. Code moved between files and tools changes go in
+  neither, unless a release has nothing else.
+- Add each mod's notes to the top of its changelog, `workshop/changelog.md`,
+  `workshop/top-bar-tooltips/changelog.md` or
+  `workshop/trade-screen/changelog.md`, in the same pull request as
   the version bump, and upload them from there. One short sentence per
   change, for players who skim: what they see, not how it works.
 
