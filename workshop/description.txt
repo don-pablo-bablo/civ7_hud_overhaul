@@ -68,7 +68,7 @@ Hover a pill to see where its number comes from, settlement by settlement. Click
 
 [h2]Compatibility[/h2]
 
-It works with Drongo's Leader Ribbons, Map Trix, Ready or Not, No Gradients, Chronicles & Myths and My Cities Overview. It has also been tested with 25 other mods, listed on [url=https://github.com/don-pablo-bablo/civ7_hud_overhaul#compatibility]GitHub[/url].
+It works with Drongo's Leader Ribbons, Map Trix, Ready or Not, No Gradients, Chronicles & Myths and My Cities Overview. It has also been tested with 25 other mods, listed on [url=https://github.com/don-pablo-bablo/civ7_ui_overhaul_mods#compatibility]GitHub[/url].
 
 [h2]Languages[/h2]
 
@@ -83,10 +83,12 @@ The mod only changes the interface. You can add it to a game in progress or remo
 Claude Code was used to help create this mod.
 
 [h2]Source and bug reports[/h2]
-The code and the full README are on [url=https://github.com/don-pablo-bablo/civ7_hud_overhaul]GitHub[/url]. Report bugs there.
+The code and the full README are on [url=https://github.com/don-pablo-bablo/civ7_ui_overhaul_mods]GitHub[/url]. Report bugs there.
 
 [h2]Other mods[/h2]
 
 For the pills and tooltips without the rest, see [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3820425965]Pablo's Top Bar and Tooltips[/url]. It puts them on the game's top bar or another mod's.
+
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3862603143]Pablo's Trade Screen[/url] replaces the resources and trade screen. It works alongside this mod.
 
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3809254963]Pablo's Better Yield Tooltip[/url] breaks down a tile's yields when you hover it.

@@ -1,14 +1,27 @@
-# Pablo's HUD Overhaul
+# Pablo's UI mods for Civilization VII
 
-HUD Overhaul makes the main screen's panels smaller and sets them flush with
-the edges, as in Civilization VI. It adds pills to the top bar, each with a
-detailed tooltip.
+Three mods that change the interface:
 
-For the pills and tooltips without the rest, see
-[Pablo's Top Bar and Tooltips](#pablos-top-bar-and-tooltips).
+- **[Pablo's HUD Overhaul](#pablos-hud-overhaul)**: makes the main screen's
+  panels smaller and adds pills with detailed tooltips to the top bar.
+- **[Pablo's Top Bar and Tooltips](#pablos-top-bar-and-tooltips)**: only
+  those pills and tooltips, on whatever top bar you have.
+- **[Pablo's Trade Screen](#pablos-trade-screen)**: replaces the resources
+  and trade screen.
 
-[Pablo's Better Yield Tooltip](https://steamcommunity.com/sharedfiles/filedetails/?id=3809254963)
-breaks down a tile's yields when you hover it.
+Pablo's Trade Screen works with either of the others or on its own. HUD
+Overhaul includes everything in Top Bar and Tooltips, so you need only one
+of those two.
+
+[Pablo's Better Yield Tooltip](https://steamcommunity.com/sharedfiles/filedetails/?id=3809254963),
+in a repo of its own, breaks down a tile's yields when you hover it.
+
+## Pablo's HUD Overhaul
+
+[Pablo's HUD Overhaul](https://steamcommunity.com/sharedfiles/filedetails/?id=3819347599)
+makes the main screen's panels smaller and sets them flush with the edges, as
+in Civilization VI. It adds pills to the top bar, each with a detailed
+tooltip.
 
 **Before**
 
@@ -18,7 +31,7 @@ breaks down a tile's yields when you hover it.
 
 ![HUD Overhaul over the same city](docs/images/after-full-screen.png)
 
-## Top bar, dock and Journal
+### Top bar, dock and Journal
 
 **Before**
 
@@ -28,7 +41,7 @@ breaks down a tile's yields when you hover it.
 
 ![HUD Overhaul's top bar, dock, World Tracker and Journal](docs/images/after-top-bar-rings-journal.png)
 
-### Two rows of pills
+#### Two rows of pills
 
 The top bar's text is smaller, and it adds these to the game's gold,
 science, culture, happiness, influence and settlements:
@@ -53,21 +66,21 @@ The pills sit on one row or two. Any that do not fit wrap to another row.
 Religion and treasure convoys show only when they apply. [Tooltips](#tooltips)
 has what each one shows.
 
-### Dock and Journal on a panel
+#### Dock and Journal on a panel
 
 The dock's rings sit smaller and in a line under the top bar. The dock, with
 its rings and screen buttons, and the Journal sit on a panel, so they stand
 out from the map. The Journal scrolls when its quests do not fit, and hides
 when it has none.
 
-### World Tracker
+#### World Tracker
 
 As in Civ VI, your current research and civic sit under the dock, with a
 progress bar and the turns left. Click a row to choose the next one, or
 the +/- on the heading to collapse it. You can show the World Tracker, the
 dock's research and civic rings, or both.
 
-## Leader ribbon
+### Leader ribbon
 
 | Before | After |
 | --- | --- |
@@ -87,7 +100,7 @@ Combat strength is worked out with the same formula as
 so both mods show the same value. Each unit that can
 attack counts 4^(S/17), where S is its best strength.
 
-## Minimap and turn dial
+### Minimap and turn dial
 
 | Before | After |
 | --- | --- |
@@ -97,7 +110,7 @@ attack counts 4^(S/17), where S is its best strength.
 The minimap and the turn dial are smaller and sit flush in the bottom
 corners, as do the notifications above the dial.
 
-## Themes and transparency
+### Themes and transparency
 
 The panels can take another colour in place of Civ VII brown, such as Civ
 VI blue or verdigris. You also set how much of the
@@ -112,7 +125,7 @@ on its own. Some themes look best at a lower opacity. See [Options](#options).
 
 ![The verdigris theme](docs/images/verdigris-theme.png)
 
-## Tooltips
+### Tooltips
 
 Hover a pill to see where its number comes from, settlement by settlement.
 Click it, or press K, to see every source in its detailed tooltip. In a
@@ -128,54 +141,54 @@ detailed tooltip, click:
 
 Each detailed tooltip is below, in the top bar's order.
 
-### Gold
+#### Gold
 
 Your treasury and gold per turn, each settlement's gold by source, and the
 empire's own income and maintenance.
 
 ![The gold pill's detailed tooltip](docs/images/gold-tooltip.png)
 
-### Science
+#### Science
 
 Science per turn and your current research with the turns left, then each
 settlement's science by source.
 
 ![The science pill's detailed tooltip](docs/images/science-tooltip.png)
 
-### Culture
+#### Culture
 
 Culture per turn and your current civic with the turns left, then each
 settlement's culture by source.
 
 ![The culture pill's detailed tooltip](docs/images/culture-tooltip.png)
 
-### Happiness and celebrations
+#### Happiness and celebrations
 
 Happiness per turn and the turns to the next celebration, or the turns left
 in the one running, then each settlement's happiness by source.
 
 ![The happiness pill's detailed tooltip](docs/images/happiness-tooltip.png)
 
-### Influence
+#### Influence
 
 Your influence and influence per turn, by settlement and from the empire.
 
 ![The influence pill's detailed tooltip](docs/images/influence-tooltip.png)
 
-### Food
+#### Food
 
 Food for your whole empire, then each settlement's food by source.
 
 ![The food pill's detailed tooltip](docs/images/food-tooltip.png)
 
-### Production
+#### Production
 
 Production for your whole empire, then each settlement's production by
 source.
 
 ![The production pill's detailed tooltip](docs/images/production-tooltip.png)
 
-### Settlements
+#### Settlements
 
 The pill shows your cities and towns, each with its icon, then a slot for
 each settlement the cap allows, then your population. Cities fill the slots
@@ -192,7 +205,7 @@ settlement's growth, urban and rural population and specialists.
 
 ![The settlements pill's detailed tooltip](docs/images/settlements-tooltip.png)
 
-### Units
+#### Units
 
 Your military units, your civilians and, in the Exploration Age, your
 missionaries, including civs' unique missionaries. The compact tooltip gives
@@ -204,14 +217,14 @@ army. Trade ships and caravans are left out, as they take no orders.
 
 ![The units pill's detailed tooltip](docs/images/units-tooltip.png)
 
-### Happiness levels
+#### Happiness levels
 
 How many of your settlements are ecstatic, joyous, happy, unhappy and
 angry, with their names in the tooltip.
 
 ![The happiness levels pill's detailed tooltip](docs/images/happiness-levels-tooltip.png)
 
-### Trade routes
+#### Trade routes
 
 Routes in use against the limit with every leader and city-state you have
 met, as Civ VI showed them. The tooltip lists each route with the resources
@@ -220,7 +233,7 @@ could trade with now, or why you cannot.
 
 ![The trade routes pill's detailed tooltip](docs/images/trade-routes-tooltip.png)
 
-### Resources
+#### Resources
 
 How many empire, city and bonus resources you hold, and treasure and
 factory ones when you have any. Treasure is split into the homeland ones and
@@ -229,7 +242,7 @@ where it is assigned and what it does.
 
 ![The resources pill's detailed tooltip](docs/images/resources-tooltip.png)
 
-### Treasure convoys
+#### Treasure convoys
 
 In the Exploration Age, the turns to your next convoy. The tooltip gives
 what your convoys bring home in gold and GDP, and each settlement that makes
@@ -239,7 +252,7 @@ treasure resources make no convoys, with why.
 
 ![The treasure convoys pill's detailed tooltip](docs/images/treasure-convoys-tooltip.png)
 
-### Great works
+#### Great works
 
 How many great works you have against your slots for them, "7/3". The
 tooltip lists where each one is displayed, what it yields and which are in
@@ -247,7 +260,7 @@ storage.
 
 ![The great works pill's detailed tooltip](docs/images/great-works-tooltip.png)
 
-### Religion
+#### Religion
 
 In the Exploration Age, and later if you founded one, the share of the
 world's settlements following your religion. The tooltip lists your
@@ -256,30 +269,30 @@ religion, and every religion's share of the world.
 
 ![The religion pill's detailed tooltip](docs/images/religion-tooltip.png)
 
-### City-states
+#### City-states
 
 How many city-states you are suzerain of. The tooltip lists your
 city-states and their bonuses, and the independents you are befriending,
 with your progress. Each one is marked Homelands or Distant Lands, which
 bonuses such as Tonga's depend on.
 
-### Relationships
+#### Relationships
 
 How many leaders stand with you at each level, from allied to hostile. The
 tooltip shows the number behind each relationship, and the detailed tooltip
 shows what made it.
 
-### Wars
+#### Wars
 
 How many leaders you are at war with. The tooltip shows each war with its
 war support, as the diplomacy screen does.
 
-### Diplomacy panel
+#### Diplomacy panel
 
 Clicking the city-states, relationships or wars pill opens a larger window,
 with a tab for each of them.
 
-### Victory standings
+#### Victory standings
 
 Your place in the military, cultural, economic and scientific victories.
 The tooltip gives each one's leaders and points, and who is close to
@@ -287,7 +300,7 @@ winning.
 
 ![The victory standings pill's detailed tooltip](docs/images/victories-tooltip.png)
 
-## Options
+### Options
 
 All in **Options > Add-ons**. Sizes and opacities apply when you press
 Confirm.
@@ -311,89 +324,7 @@ Confirm.
 - **Pablo's HUD Overhaul: Top bar**: one or two rows, and each pill on or
   off.
 
-## Pablo's Top Bar and Tooltips
-
-[Pablo's Top Bar and Tooltips](https://steamcommunity.com/sharedfiles/filedetails/?id=3820425965)
-is a second mod with only the top bar's pills and their tooltips, for
-players who want those without the rest of the overhaul. It adds the same
-pills and detailed tooltips to whatever top bar you have, the game's own or
-another mod's, and leaves the dock, the leader ribbon, the minimap and the
-turn dial as they are. Its tooltips start bigger, to suit the game's own top
-bar.
-
-Its options, in **Options > Add-ons**:
-
-- **Pablo's Top Bar and Tooltips: Size**: **Top bar size** and **Tooltip
-  size**, from 75% to 150%.
-- **Pablo's Top Bar and Tooltips: Pills**: **Top bar rows**, one or two, and
-  each of the added pills on or off.
-
-Pablo's HUD Overhaul includes everything in this mod. With both on, only
-HUD Overhaul runs. Each keeps its own settings.
-
-It has been played with all of these enabled at once:
-
-- **[Chronicles & Myths](https://steamcommunity.com/sharedfiles/filedetails/?id=3799813821)**:
-  its Legacy, Glory and Mythic pills sit after these, drawn as pills of
-  their own colours.
-- **[Map Trix](https://steamcommunity.com/sharedfiles/filedetails/?id=3507072814)**:
-  its option for coloured top bar entries gives way to these pills.
-- **[No Gradients](https://steamcommunity.com/sharedfiles/filedetails/?id=3509395646)**:
-  it still removes the screen's vignette, and the pills sit on its top bar.
-- **[Readable Happiness Icons](https://steamcommunity.com/sharedfiles/filedetails/?id=3750888105)**:
-  its icons for each happiness level show in the happiness levels pill and
-  its tooltip.
-
-## Pablo's Trade Screen
-
-Replaces the resources and trade screen. This overhauls how you can assign
-resources: by resource, by settlement or via a new Focus tab. You can also
-search for resources that are in your empire, are imported or could be
-imported via a trade route.
-
-### Assign tab
-
-The Assign tab changes how you assign resources to settlements. It does away
-with the glitchy click-and-drag that the in-built screen supported. Now you
-assign by either settlement or resource and do the assignment via a click.
-For example, click on Assign by Settlement, click on your Capital and click
-on the resources on the left-hand side to assign them. Alternatively, click
-on Assign by Resource, click on Pearls and then click on the settlements to
-assign them to each one.
-
-You can also manage your factories in the Modern Age. You can select a
-factory and select the factory resource you want to assign to it, and it
-will fill the available slots in that settlement.
-
-### Trade Routes tab
-
-Trade Routes is similar to the existing screen, but allows you to search for
-an item. For example, if you want more of a certain factory resource, now
-you can easily find who to trade with to get it.
-
-### Empire tab
-
-Empire is the same as the existing Empire tab, showing what empire resources
-you have or have imported.
-
-### Resources tab
-
-Resources is a complete list of all the resources you have in your empire or
-have imported via trade routes. You can also easily search for items and see
-what items are at risk if you go to war with another leader.
-
-### Focus tab
-
-Focus is a way of auto-assigning resources to all settlements to increase
-specific yields. You can select multiple yields and choose whether to only
-fill open slots or clear and reassign all resources. You can also select the
-recommendation from one of your advisors to benefit a particular victory
-condition. You can hover over an advisor for the reasoning behind their
-recommendation.
-
-Controllers are not fully supported yet.
-
-## Compatibility
+### Compatibility
 
 HUD Overhaul changes the top bar, the dock, the leader ribbon, the minimap
 and the turn dial. Other mods that change the same parts can clash with it.
@@ -460,6 +391,89 @@ No changes needed:
   **[Mattifus's Memento Editor](https://steamcommunity.com/sharedfiles/filedetails/?id=3508036392)**
   and **[nasuellia-non-sticky-selection](https://steamcommunity.com/sharedfiles/filedetails/?id=3535775470)**.
 
+## Pablo's Top Bar and Tooltips
+
+[Pablo's Top Bar and Tooltips](https://steamcommunity.com/sharedfiles/filedetails/?id=3820425965)
+has only the top bar's pills and their tooltips, for
+players who want those without the rest of the overhaul. It adds the same
+pills and detailed tooltips to whatever top bar you have, the game's own or
+another mod's, and leaves the dock, the leader ribbon, the minimap and the
+turn dial as they are. Its tooltips start bigger, to suit the game's own top
+bar.
+
+Its options, in **Options > Add-ons**:
+
+- **Pablo's Top Bar and Tooltips: Size**: **Top bar size** and **Tooltip
+  size**, from 75% to 150%.
+- **Pablo's Top Bar and Tooltips: Pills**: **Top bar rows**, one or two, and
+  each of the added pills on or off.
+
+Pablo's HUD Overhaul includes everything in this mod. With both on, only
+HUD Overhaul runs. Each keeps its own settings.
+
+It has been played with all of these enabled at once:
+
+- **[Chronicles & Myths](https://steamcommunity.com/sharedfiles/filedetails/?id=3799813821)**:
+  its Legacy, Glory and Mythic pills sit after these, drawn as pills of
+  their own colours.
+- **[Map Trix](https://steamcommunity.com/sharedfiles/filedetails/?id=3507072814)**:
+  its option for coloured top bar entries gives way to these pills.
+- **[No Gradients](https://steamcommunity.com/sharedfiles/filedetails/?id=3509395646)**:
+  it still removes the screen's vignette, and the pills sit on its top bar.
+- **[Readable Happiness Icons](https://steamcommunity.com/sharedfiles/filedetails/?id=3750888105)**:
+  its icons for each happiness level show in the happiness levels pill and
+  its tooltip.
+
+## Pablo's Trade Screen
+
+[Pablo's Trade Screen](https://steamcommunity.com/sharedfiles/filedetails/?id=3862603143)
+replaces the resources and trade screen. This overhauls how you can assign
+resources: by resource, by settlement or via a new Focus tab. You can also
+search for resources that are in your empire, are imported or could be
+imported via a trade route.
+
+### Assign tab
+
+The Assign tab changes how you assign resources to settlements. It does away
+with the glitchy click-and-drag that the in-built screen supported. Now you
+assign by either settlement or resource and do the assignment via a click.
+For example, click on Assign by Settlement, click on your Capital and click
+on the resources on the left-hand side to assign them. Alternatively, click
+on Assign by Resource, click on Pearls and then click on the settlements to
+assign them to each one.
+
+You can also manage your factories in the Modern Age. You can select a
+factory and select the factory resource you want to assign to it, and it
+will fill the available slots in that settlement.
+
+### Trade Routes tab
+
+Trade Routes is similar to the existing screen, but allows you to search for
+an item. For example, if you want more of a certain factory resource, now
+you can easily find who to trade with to get it.
+
+### Empire tab
+
+Empire is the same as the existing Empire tab, showing what empire resources
+you have or have imported.
+
+### Resources tab
+
+Resources is a complete list of all the resources you have in your empire or
+have imported via trade routes. You can also easily search for items and see
+what items are at risk if you go to war with another leader.
+
+### Focus tab
+
+Focus is a way of auto-assigning resources to all settlements to increase
+specific yields. You can select multiple yields and choose whether to only
+fill open slots or clear and reassign all resources. You can also select the
+recommendation from one of your advisors to benefit a particular victory
+condition. You can hover over an advisor for the reasoning behind their
+recommendation.
+
+Controllers are not fully supported yet.
+
 ## Languages
 
 English, with machine translations to French, German, Italian, Polish,
@@ -467,12 +481,12 @@ Portuguese (Brazil) and Spanish. Post corrections on GitHub as a new issue.
 
 ## Saves
 
-The mod only changes the interface. You can add it to a game in progress or
-remove it without breaking the save.
+The mods only change the interface. You can add them to a game in progress or
+remove them without breaking the save.
 
 ## AI use
 
-Claude Code was used to help create this mod.
+Claude Code was used to help create these mods.
 
 ## Contributing
 

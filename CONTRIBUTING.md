@@ -2,12 +2,16 @@
 
 ## How it works
 
-The mod restyles and moves the game's own HUD components rather than
+The repo holds three mods: Pablo's HUD Overhaul, Pablo's Top Bar and
+Tooltips and Pablo's Trade Screen. The last two are built with scripts
+shared from HUD Overhaul.
+
+HUD Overhaul restyles and moves the game's own HUD components rather than
 replacing them. Each script in `ui/` is listed in the modinfo.
 
 | path | what it is |
 |---|---|
-| `mod/hud-overhaul/` | the mod itself |
+| `mod/hud-overhaul/` | Pablo's HUD Overhaul, and the scripts the mods share |
 | `.../ui/hud-overhaul-layout.js` | dock plate and row, Journal, minimap and turn dial, and the option that turns the mod off |
 | `.../ui/hud-overhaul-settings.js` | saved settings, the Add-ons tab and its groups, the parts of the HUD the player can give back to the game, each part's size and their options, the switch that removes every stylesheet while the mod is off, and `onEngineEvents`, which every script listens to the game through: once a frame at most, and only to events about the local player where asked |
 | `.../ui/hud-overhaul-edition.js` | which mod the scripts run in, this or Pablo's Top Bar and Tooltips, and its settings key |
@@ -52,17 +56,17 @@ replacing them. Each script in `ui/` is listed in the modinfo.
 | `tools/mock/` | browser mocks and their fixtures |
 | `tools/live/measure.js` | run in a running game, reports where each HUD piece sits |
 | `tools/live/capture.js` | run in a running game, captures the mocks' cases: the top bar, a ribbon entry and every tooltip, with this mod's stylesheets |
-| `workshop/description.txt` | the Steam Workshop description, in Steam's BBCode |
+| `workshop/description.txt` | HUD Overhaul's Steam Workshop description, in Steam's BBCode |
 | `workshop/changelog.md` | HUD Overhaul's release notes, newest first, as posted on the Workshop |
 | `workshop/top-bar-tooltips/` | Pablo's Top Bar and Tooltips' Workshop description, release notes, preview image and gallery, a screenshot per tooltip |
 | `workshop/trade-screen/` | Pablo's Trade Screen's Workshop description, release notes, preview image and gallery, a screenshot per tab |
-| `workshop/preview.jpg` | the Steam Workshop preview image, 560px square |
+| `workshop/preview.jpg` | HUD Overhaul's Steam Workshop preview image, 560px square |
 | `docs/images/` | the README's screenshots, which also go in the Workshop gallery |
 | `reference` | gitignored link to the game's resources folder |
 
 ## Pablo's Top Bar and Tooltips
 
-A second mod with the top bar's pills and tooltips only, built from the
+The top bar's pills and tooltips only, built from the
 same scripts. Its folder holds only what differs; the build copies each file
 its modinfo lists from there, or else from `mod/hud-overhaul/`:
 
@@ -79,7 +83,7 @@ the two never run together.
 
 ## Pablo's Trade Screen
 
-A third mod that replaces the game's commerce screen. It is built the same
+It replaces the game's commerce screen. It is built the same
 way, and works with either of the others or alone:
 
 ```bash
@@ -116,7 +120,8 @@ clicked or hovered. Moving the mouse hides the cursor again.
 
 ## Other mods
 
-The README's Compatibility section lists the mods checked with this one.
+The README's Compatibility section lists the mods checked with HUD
+Overhaul.
 The fixes for them:
 
 - **Drongo's Leader Ribbons**: `hud-overhaul-drongo.js`. That mod replaces
@@ -251,13 +256,14 @@ cannot load, so the mocks draw flat stand-ins.
   in `tools/own-text.txt` with why it stays. It ends with the game's yield
   labels that have no text, which the tooltips show as Other.
 - Bump `version` in the modinfo.
-- If the README's player-facing text changed, update
-  `workshop/description.txt` to match. It follows the README's feature
-  sections, without the per-pill details, the options or the links, and
+- If the README's section on a mod changed, update that mod's Workshop
+  description to match. HUD Overhaul's, `workshop/description.txt`, follows
+  its feature sections, without the per-pill details, the options or the links, and
   lists the compatible mods by name only: Steam allows 8,000 characters.
   Change `workshop/top-bar-tooltips/description.txt` too when the text is
   about the pills or the tooltips.
-- Upload only `mod/hud-overhaul/`, through the same Workshop item.
+- For HUD Overhaul, upload only `mod/hud-overhaul/`, through the same
+  Workshop item.
 - For Pablo's Top Bar and Tooltips, bump `version` in its modinfo, build it,
   and upload `build/top-bar-tooltips/` through its own Workshop item, with
   the gallery from `workshop/top-bar-tooltips/gallery/`.
