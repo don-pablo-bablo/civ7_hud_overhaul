@@ -41,7 +41,7 @@ The mod only changes the interface. You can add it to a game in progress or remo
 Claude Code was used to help create this mod.
 
 [h2]Source and bug reports[/h2]
-The code is on [url=https://github.com/don-pablo-bablo/civ7_hud_overhaul]GitHub[/url], shared with Pablo's HUD Overhaul. Report bugs there.
+The code is on [url=https://github.com/don-pablo-bablo/civ7_ui_overhaul_mods]GitHub[/url], shared with Pablo's HUD Overhaul. Report bugs there.
 
 [h2]Other mods[/h2]
 
